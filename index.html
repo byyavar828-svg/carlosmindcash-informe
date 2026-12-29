@@ -186,6 +186,7 @@
           </div>
           <nav class="nav-list">
             <button class="nav-btn active" onclick="switchTab('graficos', this)">📊 Gráficos Interactivos</button>
+            <button class="nav-btn" onclick="switchTab('insights', this)">📈 Insights IG + YT Studio</button>
             <button class="nav-btn" onclick="switchTab('historial', this)">📅 Historial por Día</button>
             <button class="nav-btn" onclick="switchTab('ideas', this)">🎬 Ideas, Videos y Subidas</button>
             <button class="nav-btn" onclick="switchTab('reels', this)">📸 Todos los Reels Exactos</button>
@@ -279,6 +280,36 @@
                 <div class="card-head"><div class="card-title">Patrones que NO Funcionan</div><span class="badge red">CAMBIAR</span></div>
                 <div style="display:flex;flex-direction:column;gap:10px;" id="patternsFails"></div>
               </div>
+            </div>
+          </section>
+
+          <!-- TAB 1B: INSIGHTS IG + YT STUDIO (TAL CUAL IG & YT) -->
+          <section id="view-insights" class="view">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Instagram Insights · @carlosmindcash (Vista Directa)</div>
+                <div class="pill-row" style="margin:0;">
+                  <button class="pill-btn active" onclick="setIgPeriod('30d', this)">Últimos 30 días</button>
+                  <button class="pill-btn" onclick="setIgPeriod('90d', this)">Últimos 90 días</button>
+                </div>
+              </div>
+              <div class="grid-2" id="igMirrorGrid"></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><div class="card-title">Audiencia Real de Instagram</div><span class="badge gold">210.110 seguidores</span></div>
+                <div style="display:flex;flex-direction:column;gap:12px;" id="igAudienceBox"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div class="card-title">YouTube Studio · @carlosmindcash_</div><span class="badge green">Últimos 28 días + 48 h</span></div>
+                <div style="display:flex;flex-direction:column;gap:12px;" id="ytMirrorBox"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title">Perfil Completo de Marca — Carlos Sánchez (@carlosmindcash)</div><span class="badge gold">Brief oficial</span></div>
+              <div class="card-grid" id="carlosBioGrid"></div>
             </div>
           </section>
 
@@ -430,11 +461,112 @@
 
       const tabTitles = {
         graficos: '📊 Gráficos Interactivos',
+        insights: '📈 Insights IG + YT Studio (Espejo Directo)',
         historial: '📅 Historial por Día',
         ideas: '🎬 Ideas, Videos y Lanzamientos',
         reels: '📸 Todos los Reels Exactos',
         embudo: '🎯 Embudo, Leads y Oferta'
       };
+      let igPeriod = '30d';
+
+      function setIgPeriod(p, btn) {
+        igPeriod = p;
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (globalData) renderInsightsMirror(globalData);
+      }
+
+      function barRow(label, pct, color) {
+        return `<div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>${label}</span><strong style="font-family:'JetBrains Mono',monospace;">${pct}%</strong></div>
+          <div style="height:7px;background:var(--surface);border-radius:999px;overflow:hidden;"><div style="width:${Math.min(100, pct)}%;height:100%;background:${color};border-radius:999px;"></div></div>
+        </div>`;
+      }
+
+      function renderInsightsMirror(d) {
+        const i30 = d.insights_30d || {};
+        const i90 = d.insights_90d || {};
+        const is90 = igPeriod === '90d';
+        const views = is90 ? i90.views : i30.views;
+        const nfV = is90 ? i90.views_non_followers_pct : i30.views_non_followers_pct;
+        const fV = Number((100 - nfV).toFixed(1));
+        const viewers = is90 ? i90.viewers : i30.viewers;
+        const inter = is90 ? i90.interactions : i30.interactions;
+        const nfI = is90 ? i90.interactions_non_followers_pct : i30.interactions_non_followers_pct;
+        const fI = Number((100 - nfI).toFixed(1));
+        const visits = is90 ? i90.profile_visits : i30.profile_visits;
+        const reelsV = is90 ? 69.8 : 74.9;
+        const storV = is90 ? 30.1 : 25.1;
+        const reelsI = is90 ? 86.5 : 95.2;
+
+        document.getElementById('igMirrorGrid').innerHTML = `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="sub-muted">Visualizaciones (${is90?'90 días':'30 días'})</span><span class="badge green">${nfV}% no seguidores</span></div>
+            <div class="big-num">${fmt(views)}</div>
+            <div class="sub-muted">Espectadores únicos: <strong style="color:var(--text);">${fmt(viewers)}</strong>${is90 ? ' · IG: 6.681.704 / FB: 1.014.712' : ''}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+              ${barRow('No seguidores', nfV, '#4ade80')}
+              ${barRow('Seguidores', fV, '#d4af37')}
+              ${barRow('Por tipo: Reels', reelsV, '#d4af37')}
+              ${barRow('Por tipo: Historias', storV, '#71717a')}
+            </div>
+          </div>
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="sub-muted">Interacciones y Actividad del Perfil</span><span class="badge gold">Reels = ${reelsI}%</span></div>
+            <div class="big-num">${fmt(inter)}</div>
+            <div class="sub-muted">Visitas al perfil: <strong style="color:var(--text);">${fmt(visits)}</strong> · Clics enlace (90d): <strong style="color:var(--warn);">149 (0,4%)</strong></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+              ${barRow('Interacciones de no seguidores', nfI, '#4ade80')}
+              ${barRow('Interacciones de seguidores', fI, '#d4af37')}
+              ${barRow('Alcance por traducciones automáticas', 19.9, '#d4af37')}
+            </div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+              Balance seguidores 30d: <strong style="color:#4ade80;">+3.899 nuevos</strong> vs. <strong style="color:var(--warn);">-4.426 unfollows</strong> (neto -527). El único motor de crecimiento real son los Trial Reels ganadores.
+            </div>
+          </div>
+        `;
+
+        document.getElementById('igAudienceBox').innerHTML = `
+          <div class="item-card">
+            <strong style="color:var(--accent);">Países principales</strong>
+            ${barRow('Chile', 64.0, '#d4af37')}
+            ${barRow('Argentina', 10.3, '#a1a1aa')}
+            ${barRow('México', 7.0, '#a1a1aa')}
+            ${barRow('Colombia', 2.7, '#71717a')}
+            ${barRow('Estados Unidos', 2.1, '#71717a')}
+          </div>
+          <div class="item-card">
+            <strong style="color:var(--accent);">Género y Horario Pico</strong>
+            ${barRow('Hombres', 72.7, '#4ade80')}
+            ${barRow('Mujeres', 27.3, '#d4af37')}
+            <div style="font-size:12.5px;color:#d4d4d8;margin-top:4px;"><strong>Hora pico Chile:</strong> 21:00 a 00:00 CLST → publicar entre <strong>19:30 y 20:45 CLST</strong>.</div>
+          </div>
+        `;
+
+        const yt = d.yt_studio || { views_28d_label: '13,7 K', views_28d_delta: '+12,6 K', views_48h: 2474, subscribers: 501, videos_total: 61 };
+        document.getElementById('ytMirrorBox').innerHTML = `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="sub-muted">Visualizaciones (últimos 28 días)</span><span class="badge green">${yt.views_28d_delta}</span></div>
+            <div class="big-num">${yt.views_28d_label}</div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px;">
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);"><div class="sub-muted">Últimas 48 h</div><strong style="font-size:17px;">${fmt(yt.views_48h)}</strong></div>
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);"><div class="sub-muted">Suscriptores</div><strong style="font-size:17px;color:var(--accent);">${fmt(yt.subscribers)}</strong></div>
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);"><div class="sub-muted">Videos</div><strong style="font-size:17px;">${yt.videos_total}</strong></div>
+            </div>
+          </div>
+          <div class="item-card">
+            <strong style="color:var(--accent);">Videos más vistos en YouTube</strong>
+            ${(d.youtube_top || []).slice(0, 4).map(v => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;border-bottom:1px solid var(--border);padding-bottom:5px;"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" style="color:var(--text);text-decoration:none;">${v.title}</a><strong style="color:var(--accent);white-space:nowrap;">${fmt(v.views)}</strong></div>`).join('')}
+          </div>
+        `;
+
+        document.getElementById('carlosBioGrid').innerHTML = `
+          <div class="item-card"><strong style="color:var(--accent);">Quién es Carlos Sánchez</strong><div style="color:#d4d4d8;">Coach de finanzas y hábitos para emprendedores. Pasó de 1 casa a un complejo turístico de 10 casas en el sur de Chile usando apalancamiento bancario y orden financiero.</div></div>
+          <div class="item-card"><strong style="color:var(--accent);">Redes Oficiales</strong><div style="color:#d4d4d8;">Instagram: <strong>@carlosmindcash</strong><br>TikTok: <strong>@carlosmindcash</strong><br>YouTube: <strong>@carlosmindcash_</strong></div></div>
+          <div class="item-card"><strong style="color:var(--accent);">Qué Vende ($497.000 CLP)</strong><div style="color:#d4d4d8;">Mentoría de 3 meses para dueños de negocio: clases grupales por Zoom, asesorías 1:1, red de contactos, comunidad en Skool y juntas presenciales.</div></div>
+          <div class="item-card"><strong style="color:var(--accent);">Línea Editorial Estricta</strong><div style="color:#d4d4d8;">Público: <strong>dueños de pyme y negocios de barrio</strong> (no gente común). En Reels <strong>NO</strong> contar historia personal (solo en YouTube). En Reels: consejos prácticos, cifras en CLP, entrevistas a minimarkets y CTA a mentoría.</div></div>
+        `;
+      }
 
       function toggleDrawer() {
         document.getElementById('sidebarDrawer').classList.toggle('open');
@@ -714,6 +846,7 @@
         document.getElementById('miniBars').innerHTML = heights.map(h => `<span style="height:${h}%"></span>`).join('');
 
         renderExplorerChart(d);
+        renderInsightsMirror(d);
 
         document.getElementById('patternsWorks').innerHTML = (d.patterns_works || []).map(p => `<div class="item-card" style="border-left:3px solid var(--ok);"><strong style="color:#4ade80;">${p.area}</strong><div style="color:#d4d4d8;">${p.rule}</div></div>`).join('');
         document.getElementById('patternsFails').innerHTML = (d.patterns_fails || []).map(p => `<div class="item-card" style="border-left:3px solid var(--warn);"><strong style="color:var(--warn);">${p.area}</strong><div style="color:#d4d4d8;">${p.rule}</div></div>`).join('');
