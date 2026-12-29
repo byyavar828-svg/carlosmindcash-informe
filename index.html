@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-mode="cloud">
   <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>CARLOSMINDCASH Studio — Métricas, Formato y Videos</title>
+    <title>CARLOSMINDCASH STUDIO — Estadísticas, Historial y Embudo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,88 +20,79 @@
         --bg: #0f0f0f;
         --surface: #181818;
         --surface-2: #212121;
-        --border: rgba(255, 255, 255, 0.1);
+        --border: rgba(255, 255, 255, 0.09);
         --text: #f1f1f1;
-        --muted: #aaaaaa;
+        --muted: #a1a1aa;
         --accent: #d4af37;
         --accent-soft: rgba(212, 175, 55, 0.14);
         --ok: #2ba640;
         --warn: #f87171;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', Roboto, system-ui, sans-serif; min-height: 100vh; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+      html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+      html[data-mode="cloud"] .local-only { display: none !important; }
       .app-shell { display: flex; min-height: 100vh; }
 
-      /* Sidebar estilo YouTube Studio */
       .sidebar {
-        position: sticky; top: 0; height: 100vh; width: 244px; flex-shrink: 0;
+        position: sticky; top: 0; height: 100vh; width: 250px; flex-shrink: 0;
         background: var(--bg); border-right: 1px solid var(--border);
         display: flex; flex-direction: column; justify-content: space-between;
         padding: 20px 10px 16px; gap: 14px; overflow-y: auto; z-index: 40;
       }
-      .channel-box { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 8px 14px; border-bottom: 1px solid var(--border); gap: 8px; }
+      .channel-box { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 8px 14px; border-bottom: 1px solid var(--border); gap: 7px; }
       .avatar {
-        width: 72px; height: 72px; border-radius: 999px;
+        width: 68px; height: 68px; border-radius: 999px;
         border: 2px solid rgba(212,175,55,0.55); background: radial-gradient(circle at 30% 30%, #262626, #141414);
         display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700; color: var(--accent); font-size: 22px; letter-spacing: 0.04em;
+        font-weight: 700; color: var(--accent); font-size: 20px; letter-spacing: 0.04em;
       }
       .ch-sub { font-size: 11px; color: var(--muted); }
-      .ch-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
-      .nav-list { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+      .ch-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; }
+      .nav-list { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
       .nav-btn {
-        width: 100%; display: flex; align-items: center; gap: 12px;
+        width: 100%; display: flex; align-items: center; gap: 10px;
         background: transparent; border: none; color: var(--muted);
-        padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+        padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 500;
         cursor: pointer; text-align: left; transition: background 0.15s, color 0.15s;
       }
-      .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; }
       .nav-btn:hover { background: var(--surface-2); color: var(--text); }
-      .nav-btn.active { background: var(--surface-2); color: var(--text); font-weight: 600; }
-      .nav-btn.active svg { stroke: var(--accent); }
+      .nav-btn.active { background: var(--surface-2); color: var(--text); font-weight: 600; border-left: 3px solid var(--accent); }
       .sidebar-foot { display: flex; flex-direction: column; gap: 8px; padding: 12px 6px 0; border-top: 1px solid var(--border); }
 
       .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 9px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.15s; }
       .btn:hover { background: #2c2c2c; }
       .btn-gold { background: var(--accent); color: #0f0f0f; border-color: var(--accent); }
       .btn-gold:hover { background: #c5a028; }
+      .btn:disabled { opacity: 0.55; cursor: wait; }
       .sync-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; text-align: center; }
 
-      /* Main content estilo YouTube Studio */
       .content-area { flex: 1; min-width: 0; }
-      main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 80px; }
+      main { max-width: 1180px; margin: 0 auto; padding: 24px 26px 80px; }
       .page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-      .page-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 3vw, 26px); font-weight: 700; letter-spacing: -0.02em; }
-      .underline-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
-      .underline-tabs::-webkit-scrollbar { display: none; }
-      .utab { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 2px; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-      .utab:hover { color: var(--text); }
-      .utab.active { color: var(--text); border-bottom-color: var(--text); }
+      .page-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(20px, 3vw, 25px); font-weight: 700; letter-spacing: -0.02em; }
+      .sub-muted { font-size: 12px; color: var(--muted); }
 
       .view { display: none; flex-direction: column; gap: 18px; }
       .view.active { display: flex; }
 
-      /* Studio 2-column grid (68% left / 32% right) */
       .studio-grid { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
-      .right-stack { display: flex; flex-direction: column; gap: 16px; }
-
+      .right-stack { display: flex; flex-direction: column; gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; min-width: 0; }
       .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
       .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; }
-      .big-num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-      .delta-ok { font-size: 13px; font-weight: 600; color: var(--ok); display: inline-flex; align-items: center; gap: 4px; }
-      .sub-muted { font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .big-num { font-family: 'Space Grotesk', sans-serif; font-size: 29px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .delta-ok { font-size: 12.5px; font-weight: 600; color: #4ade80; }
 
-      .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-      .pill-btn { background: var(--surface-2); border: 1px solid transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .pill-btn { background: var(--surface-2); border: 1px solid transparent; color: var(--muted); padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
       .pill-btn:hover { color: var(--text); }
       .pill-btn.active { background: var(--text); color: #0f0f0f; }
 
       .chart-box { position: relative; height: 310px; width: 100%; }
-      .mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 42px; margin-top: 10px; }
+      .mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 40px; margin-top: 10px; }
       .mini-bars span { flex: 1; background: rgba(212,175,55,0.65); border-radius: 2px 2px 0 0; min-height: 4px; }
 
-      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .badge { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); display: inline-block; }
       .badge.gold { color: var(--accent); border-color: rgba(212,175,55,0.35); background: var(--accent-soft); }
       .badge.green { color: #4ade80; border-color: rgba(43,166,64,0.35); background: rgba(43,166,64,0.12); }
@@ -111,13 +106,13 @@
       th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
       tr:hover { background: rgba(255,255,255,0.025); }
 
-      .step-card { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 15px 17px; }
-      .step-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent); font-size: 14px; margin-bottom: 5px; }
       .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
       .item-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 15px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+      .step-card { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 15px 17px; }
+      .step-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent); font-size: 14px; margin-bottom: 5px; }
       .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
       input, textarea, select { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 13px; font-family: inherit; width: 100%; }
-      textarea { min-height: 76px; resize: vertical; }
+      textarea { min-height: 74px; resize: vertical; }
       .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
       .video-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
       .video-card video { width: 100%; border-radius: 8px; max-height: 360px; background: #000; }
@@ -130,12 +125,12 @@
         .nav-list { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
         .nav-list::-webkit-scrollbar { display: none; }
         .nav-btn { width: auto; flex-shrink: 0; padding: 8px 12px; }
+        .nav-btn.active { border-left: none; border-bottom: 2px solid var(--accent); }
         .sidebar-foot { flex-direction: row; flex-wrap: wrap; padding-top: 8px; }
         main { padding: 16px 14px 64px; }
         .studio-grid, .grid-2 { grid-template-columns: 1fr; }
       }
       @media print { .sidebar, .no-print { display: none !important; } .view { display: flex !important; page-break-after: always; } body { background: #fff; color: #111; } .card, .step-card, .item-card, .exec-note { border-color: #d4d4d8; background: #fff; color: #111; } }
-          .local-only { display: none !important; }
     </style>
   </head>
   <body>
@@ -145,46 +140,23 @@
           <div class="channel-box">
             <div class="avatar">CM</div>
             <div>
-              <div class="ch-sub">Tu marca personal</div>
+              <div class="ch-sub">Marca Personal · Negocios</div>
               <div class="ch-name">CARLOS SÁNCHEZ</div>
               <div class="ch-sub">@carlosmindcash</div>
             </div>
           </div>
           <nav class="nav-list">
-            <button class="nav-btn active" onclick="switchTab('resumen', this)">
-              <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-              <span>Estadísticas</span>
-            </button>
-            <button class="nav-btn" onclick="switchTab('subir', this)">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
-              <span>Videos para Subir</span>
-            </button>
-            <button class="nav-btn" onclick="switchTab('comparativa', this)">
-              <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              <span>Qué Funciona</span>
-            </button>
-            <button class="nav-btn" onclick="switchTab('formato', this)">
-              <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-              <span>Formato Ganador</span>
-            </button>
-            <button class="nav-btn" onclick="switchTab('referentes', this)">
-              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>Referentes y Ganchos</span>
-            </button>
-            <button class="nav-btn" onclick="switchTab('guiones', this)">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Guiones y Animados</span>
-            </button>
-            <button class="nav-btn" onclick="switchTab('trials', this)">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-              <span>Trial Reels</span>
-            </button>
+            <button class="nav-btn active" onclick="switchTab('graficos', this)">📊 Gráficos Interactivos</button>
+            <button class="nav-btn" onclick="switchTab('historial', this)">📅 Historial por Día</button>
+            <button class="nav-btn" onclick="switchTab('ideas', this)">🎬 Ideas, Videos y Subidas</button>
+            <button class="nav-btn" onclick="switchTab('reels', this)">📸 Todos los Reels Exactos</button>
+            <button class="nav-btn" onclick="switchTab('embudo', this)">🎯 Embudo, Leads y Oferta</button>
           </nav>
         </div>
         <div class="sidebar-foot">
+          <button id="syncCloudBtn" class="btn btn-gold local-only" onclick="syncToPhone()">☁️ Subir al Celular</button>
           <span class="sync-pill local-only" id="syncTimer">Auto-sync: 05:00</span>
-          <button class="btn local-only" onclick="forceSync()">Sincronizar</button>
-          <a id="driveBtn" class="btn btn-gold" href="#" target="_blank">Carpeta Drive</a>
+          <a id="driveBtn" class="btn" href="#" target="_blank">Carpeta Drive</a>
           <button class="btn" onclick="window.print()">Descargar PDF</button>
         </div>
       </aside>
@@ -193,31 +165,33 @@
         <main>
           <div class="page-header">
             <div>
-              <h1 class="page-title" id="mainHeading">Métricas del canal y marca</h1>
+              <h1 class="page-title" id="mainHeading">📊 Gráficos Interactivos</h1>
               <div class="sub-muted" id="updatedAt"></div>
             </div>
-            <span class="badge gold" id="multBadge">171 Reels auditados</span>
+            <span class="badge gold" id="syncStatus">En vivo · 24/7</span>
           </div>
 
-          <section id="view-resumen" class="view active">
+          <!-- TAB 1: GRÁFICOS INTERACTIVOS -->
+          <section id="view-graficos" class="view active">
             <div class="pill-row">
-              <button class="pill-btn active" onclick="setChartMode('compare', this)">Ganadores vs. Peores</button>
-              <button class="pill-btn" onclick="setChartMode('top10', this)">Top 10 Ganadores (6 meses)</button>
-              <button class="pill-btn" onclick="setChartMode('bot10', this)">10 Peores Recientes</button>
-              <button class="pill-btn" onclick="setChartMode('youtube', this)">Top Videos YouTube</button>
+              <button class="pill-btn active" onclick="setChartMode('trials', this)">Trial Reels Hoy (28K)</button>
+              <button class="pill-btn" onclick="setChartMode('compare', this)">Ganadores vs. Peores</button>
+              <button class="pill-btn" onclick="setChartMode('top10', this)">Top 10 Reels (6m)</button>
+              <button class="pill-btn" onclick="setChartMode('buckets', this)">Tramos de Vistas</button>
+              <button class="pill-btn" onclick="setChartMode('youtube', this)">Top YouTube (28d)</button>
             </div>
 
             <div class="studio-grid">
               <div class="card">
                 <div class="card-head" style="margin-bottom:8px;">
                   <div>
-                    <div class="sub-muted" id="chartMetricLabel">Visualizaciones Instagram (últimos 90 días)</div>
+                    <div class="sub-muted" id="chartMetricLabel">Trial Reels · Prueba real 29 dic</div>
                     <div class="big-num">
-                      <span id="chartBigNum">7.696.416</span>
-                      <span class="delta-ok" id="chartDelta">54,4% no seguidores</span>
+                      <span id="chartBigNum">28.000</span>
+                      <span class="delta-ok" id="chartDelta">T06 "Te falta ORDEN" explotó al tiro</span>
                     </div>
                   </div>
-                  <span class="badge">Haz clic en una barra</span>
+                  <span class="badge">Clic en una barra → detalle</span>
                 </div>
                 <div class="chart-box"><canvas id="compChart"></canvas></div>
                 <div id="chartInspector" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);"></div>
@@ -232,24 +206,22 @@
                     <span style="color:var(--muted);">Últimos 28 días</span>
                     <span><strong id="yt28d">13,7 K</strong> <span class="delta-ok" id="yt28dDelta">+12,6 K</span></span>
                   </div>
+                  <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;">
+                    <span style="color:var(--muted);">Suscriptores YT</span>
+                    <strong id="ytSubs">501</strong>
+                  </div>
                 </div>
 
                 <div class="card">
-                  <div class="sub-muted">Suscriptores YouTube</div>
-                  <div class="big-num" style="margin-top:4px;"><span id="ytSubs">501</span></div>
-                  <div class="sub-muted">61 videos públicos · cantera de Reels</div>
-                </div>
-
-                <div class="card">
-                  <div class="sub-muted">Seguidores Instagram</div>
+                  <div class="sub-muted">Instagram · @carlosmindcash</div>
                   <div class="big-num" style="margin-top:4px;"><span id="igFollowers">210.110</span></div>
                   <div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;">
-                    <span style="color:var(--muted);">Visitas perfil (90d)</span>
-                    <strong id="igVisits">37.022</strong>
+                    <span style="color:var(--muted);">Vistas (90 días)</span>
+                    <strong style="color:#4ade80;" id="igViews90">7.696.416</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;">
-                    <span style="color:var(--muted);">Clics al enlace</span>
-                    <strong style="color:var(--warn);" id="igClicks">149 (0,4%)</strong>
+                    <span style="color:var(--muted);">Visitas perfil / Clics</span>
+                    <strong style="color:var(--warn);" id="igClicks">37.022 / 149 (0,4%)</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;">
                     <span style="color:var(--muted);">Traducciones auto</span>
@@ -259,32 +231,6 @@
               </div>
             </div>
 
-            <div class="exec-note">
-              <strong>Foco principal para la Mentoría ($497.000 CLP):</strong> Con <strong>7,7 M de vistas</strong> en Instagram y <strong>13,7 K</strong> en YouTube (+12,6 K en 28 días), el tráfico ya está creciendo. La prioridad ahora es cerrar cada video con palabra clave a DM (<code>ORDEN</code>, <code>MENTORÍA</code>, <code>NEGOCIO</code>) para convertir las 37.022 visitas al perfil en alumnos.
-            </div>
-          </section>
-
-          <section id="view-subir" class="view">
-            <div class="exec-note">
-              <strong>Calendario de Publicación (Hora Chile · 19:30–20:45 CLST):</strong> Todos los videos están verificados con zona segura (<code>420–1500 px</code>), letras blancas limpias con contorno negro y sin cortes ni anuncios sobre el rostro.
-            </div>
-            <div class="card">
-              <div class="card-head">
-                <div class="card-title">Videos para Subir — Ordenados por Fecha Estimada</div>
-                <span class="badge gold" id="cntSubir">9 videos listos en Drive</span>
-              </div>
-              <div class="card-grid" id="scheduleGrid"></div>
-            </div>
-            <div class="card local-only">
-              <div class="card-head">
-                <div class="card-title">Vista Previa Local (PC)</div>
-                <span class="badge">Reproductor directo</span>
-              </div>
-              <div class="video-grid" id="gridLocalAll"></div>
-            </div>
-          </section>
-
-          <section id="view-comparativa" class="view">
             <div class="grid-2">
               <div class="card">
                 <div class="card-head"><div class="card-title">Patrones que SÍ Funcionan</div><span class="badge green">ESCALAR</span></div>
@@ -295,41 +241,52 @@
                 <div style="display:flex;flex-direction:column;gap:10px;" id="patternsFails"></div>
               </div>
             </div>
+          </section>
+
+          <!-- TAB 2: HISTORIAL POR DÍA -->
+          <section id="view-historial" class="view">
             <div class="card">
-              <div class="card-head"><div class="card-title">Plan de Mejora Directa (Antes → Versión Ganadora)</div><span class="badge gold">ACCIONABLE</span></div>
-              <div class="card-grid" id="fixPlaybook"></div>
+              <div class="card-head">
+                <div class="card-title">Avance Diario Real + Pruebas y Lanzamientos</div>
+                <span class="badge gold">Bitácora verificada</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;" id="historyList"></div>
             </div>
+
             <div class="card">
-              <div class="card-head"><div class="card-title">Top 15 Reels Ganadores (Últimos 6 meses · 107K a 1,1M vistas)</div><span class="badge green">REPLICAR</span></div>
-              <div class="table-wrap"><table><thead><tr><th>#</th><th>Fecha</th><th>Vistas</th><th>Tema / Gancho</th><th>Por qué funcionó</th><th>Link</th></tr></thead><tbody id="top15Table"></tbody></table></div>
-            </div>
-            <div class="card">
-              <div class="card-head"><div class="card-title">10 Reels con Menor Alcance (Nov–Dic 2026 · menos de 9K vistas)</div><span class="badge red">EVITAR</span></div>
-              <div class="table-wrap"><table><thead><tr><th>#</th><th>Fecha</th><th>Vistas</th><th>Tema</th><th>Por qué se frenó</th><th>Link</th></tr></thead><tbody id="bot10Table"></tbody></table></div>
+              <div class="card-head">
+                <div class="card-title">Registro de Reels de Prueba (Trial Reels)</div>
+                <span class="badge gold">Meta 24–48 h: &lt;30% omisiones · &gt;25 s retención</span>
+              </div>
+              <form onsubmit="addTrial(event)" class="no-print local-only">
+                <div class="form-row">
+                  <input id="tTitle" placeholder="Nombre del Trial Reel" required />
+                  <input id="tViews" type="number" placeholder="Vistas exactas" required />
+                  <input id="tSkip" type="number" step="0.1" placeholder="% Omisiones 3s" />
+                  <input id="tAvg" type="number" placeholder="Retención (seg)" />
+                  <input id="tFol" type="number" placeholder="+Seguidores" />
+                  <button class="btn btn-gold" type="submit">Guardar Trial</button>
+                </div>
+              </form>
+              <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Trial Reel</th><th>Vistas</th><th>% Omisiones</th><th>Retención</th><th>+Seguidores</th><th>Veredicto</th></tr></thead><tbody id="trialTable"></tbody></table></div>
             </div>
           </section>
 
-          <section id="view-formato" class="view">
+          <!-- TAB 3: IDEAS, VIDEOS Y LANZAMIENTOS -->
+          <section id="view-ideas" class="view">
             <div class="card">
-              <div class="card-head"><div class="card-title">Formato Ganador y Manual de Edición Oficial</div><span class="badge gold">1080×1920 · 30 fps · Zona segura 420–1500</span></div>
-              <div style="display:flex;flex-direction:column;gap:12px;" id="formatSteps"></div>
+              <div class="card-head">
+                <div class="card-title">Videos para Subir — Calendario con Links de Drive</div>
+                <span class="badge gold" id="cntSubir">9 videos listos</span>
+              </div>
+              <div class="card-grid" id="scheduleGrid"></div>
             </div>
-          </section>
 
-          <section id="view-referentes" class="view">
             <div class="card">
-              <div class="card-head"><div class="card-title">Base de Datos de Mentores y Referentes</div><span class="badge gold">12 referentes clave</span></div>
-              <div class="table-wrap"><table><thead><tr><th>Cuenta</th><th>Nombre</th><th>Nicho</th><th>Seguido</th><th>Qué aplicar en CarlosMindCash</th></tr></thead><tbody id="refTable"></tbody></table></div>
-            </div>
-            <div class="card">
-              <div class="card-head"><div class="card-title">Banco de Triple Hooks de Kallaway</div><span class="badge">Dueños de pyme y minimarkets</span></div>
-              <div class="card-grid" id="hooksGrid"></div>
-            </div>
-          </section>
-
-          <section id="view-guiones" class="view">
-            <div class="card">
-              <div class="card-head"><div class="card-title">Banco de Guiones y Videos Animados</div><span class="badge gold">Listos para producir</span></div>
+              <div class="card-head">
+                <div class="card-title">Banco de Guiones y Videos Animados</div>
+                <span class="badge gold">Listos para producir</span>
+              </div>
               <form onsubmit="addScript(event)" class="no-print local-only" style="margin-bottom:16px;">
                 <div class="form-row">
                   <input id="sTitle" placeholder="Título del guion" required />
@@ -337,34 +294,90 @@
                     <option value="Video Animado (Motion Graphics)">Video Animado (Motion Graphics)</option>
                     <option value="Carlos a Cámara + B-Roll de Lujo">Carlos a Cámara + B-Roll de Lujo</option>
                     <option value="Entrevista a Dueño de Negocio">Entrevista a Dueño de Negocio</option>
-                    <option value="Video IA Lifestyle + Diálogo">Video IA Lifestyle + Diálogo</option>
                   </select>
                   <input id="sCta" placeholder="CTA (ej. Comenta ORDEN)" value="Comenta ORDEN para la mentoría" />
                 </div>
                 <div class="form-row">
                   <textarea id="sHook" placeholder="Triple Hook (0–3 s): Contexto + Lean In + Snapback" required></textarea>
-                  <textarea id="sBody" placeholder="Desarrollo del guion / escenas a animar" required></textarea>
+                  <textarea id="sBody" placeholder="Desarrollo del guion / escenas" required></textarea>
                 </div>
                 <button class="btn btn-gold" type="submit">Guardar guion</button>
               </form>
               <div class="card-grid" id="scriptsGrid"></div>
             </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Banco de Hooks Virales (Kallaway + BIGSHORTMEDIA)</div>
+                <span class="badge">Dueños de negocio y pymes</span>
+              </div>
+              <div class="card-grid" id="hooksGrid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Formato Ganador y Manual de Edición Oficial</div>
+                <span class="badge gold">1080×1920 · 30 fps · Letras blancas limpias · Cero texto en rostro</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;" id="formatSteps"></div>
+            </div>
+
+            <div class="card local-only">
+              <div class="card-head"><div class="card-title">Archivos Listos en PC (Reproductor Directo)</div><span class="badge">Local</span></div>
+              <div class="video-grid" id="gridLocalAll"></div>
+            </div>
           </section>
 
-          <section id="view-trials" class="view">
+          <!-- TAB 4: TODOS LOS REELS EXACTOS -->
+          <section id="view-reels" class="view">
             <div class="card">
-              <div class="card-head"><div class="card-title">Seguimiento de Reels de Prueba (Trial Reels)</div><span class="badge gold">Meta 24–48 h: &lt;30% omisiones y &gt;25 s retención</span></div>
-              <form onsubmit="addTrial(event)" class="no-print local-only">
-                <div class="form-row">
-                  <input id="tTitle" placeholder="Nombre del Trial Reel" required />
-                  <input id="tViews" type="number" placeholder="Vistas" required />
-                  <input id="tSkip" type="number" step="0.1" placeholder="% Omisiones 3s" required />
-                  <input id="tAvg" type="number" placeholder="Retención (seg)" required />
-                  <input id="tFol" type="number" placeholder="Seguidores nuevos" />
-                  <button class="btn btn-gold" type="submit">Guardar Trial</button>
-                </div>
-              </form>
-              <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Trial Reel</th><th>Vistas</th><th>% Omisiones</th><th>Retención</th><th>+Seguidores</th><th>Veredicto</th></tr></thead><tbody id="trialTable"></tbody></table></div>
+              <div class="card-head">
+                <div class="card-title">Todos los Reels Exactos de @carlosmindcash (Cero Estimaciones)</div>
+                <span class="badge gold" id="cntExact">0 Reels</span>
+              </div>
+              <div class="form-row no-print">
+                <input id="reelSearch" placeholder="Buscar por tema, palabra clave o fecha..." oninput="renderExactReels()" />
+                <select id="reelSort" onchange="renderExactReels()">
+                  <option value="views_desc">Ordenar: Más vistos primero</option>
+                  <option value="views_asc">Ordenar: Menos vistos primero</option>
+                </select>
+                <select id="reelFilter" onchange="renderExactReels()">
+                  <option value="ALL">Todos los estados</option>
+                  <option value="GANADOR">Solo Ganadores (&gt;25K)</option>
+                  <option value="MEDIO">Solo Medios (10K–25K)</option>
+                  <option value="BAJO">Solo Bajos (&lt;10K)</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>Fecha</th><th>Tipo</th><th>Vistas Exactas</th><th>Tema / Gancho</th><th>Estado</th><th>Link</th></tr></thead>
+                  <tbody id="exactReelsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 5: EMBUDO, LEADS Y OFERTA -->
+          <section id="view-embudo" class="view">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><div class="card-title">Oferta Principal</div><span class="badge gold">$497.000 CLP</span></div>
+                <div id="offerBox"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div class="card-title">Embudo de Conversión Real (90 días)</div><span class="badge red">Cuello de botella: 0,4% clics</span></div>
+                <div style="display:flex;flex-direction:column;gap:10px;" id="funnelStages"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title">Plan de Mejora Directa (Antes → Versión Ganadora)</div><span class="badge gold">ACCIONABLE</span></div>
+              <div class="card-grid" id="fixPlaybook"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title">Referentes de Negocios y Marca Personal</div><span class="badge">Base de datos</span></div>
+              <div class="table-wrap"><table><thead><tr><th>Cuenta</th><th>Nombre</th><th>Nicho</th><th>Qué aplicar en CarlosMindCash</th></tr></thead><tbody id="refTable"></tbody></table></div>
             </div>
           </section>
         </main>
@@ -372,17 +385,16 @@
     </div>
 
     <script>
-      let compChart = null, countdownSec = 300, globalData = null, currentChartMode = 'compare';
+      let compChart = null, countdownSec = 300, globalData = null, currentChartMode = 'trials';
+      const IS_CLOUD = document.documentElement.getAttribute('data-mode') === 'cloud';
       const fmt = (n) => Number(n || 0).toLocaleString('es-CL');
 
-      const titles = {
-        resumen: 'Métricas del canal y marca',
-        subir: 'Videos para Subir',
-        comparativa: 'Qué Funciona vs. Qué No',
-        formato: 'Formato Ganador de Edición',
-        referentes: 'Referentes y Banco de Ganchos',
-        guiones: 'Guiones y Videos Animados',
-        trials: 'Registro de Trial Reels'
+      const tabTitles = {
+        graficos: '📊 Gráficos Interactivos',
+        historial: '📅 Historial por Día',
+        ideas: '🎬 Ideas, Videos y Lanzamientos',
+        reels: '📸 Todos los Reels Exactos',
+        embudo: '🎯 Embudo, Leads y Oferta'
       };
 
       function switchTab(id, btn) {
@@ -390,7 +402,7 @@
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('view-' + id).classList.add('active');
         btn.classList.add('active');
-        document.getElementById('mainHeading').textContent = titles[id] || 'CarlosMindCash Studio';
+        document.getElementById('mainHeading').textContent = tabTitles[id] || 'CARLOSMINDCASH STUDIO';
       }
 
       function setChartMode(mode, btn) {
@@ -425,19 +437,38 @@
         const shortNum = (v) => v >= 1000000 ? (v/1000000).toFixed(1).replace('.0','') + 'M' : v >= 1000 ? Math.round(v/1000) + 'K' : String(v);
 
         let items = [];
-        if (currentChartMode === 'top10') {
+        if (currentChartMode === 'trials') {
+          items = (d.trial_log || []).map(t => ({
+            title: t.title, views: t.views, sub: t.date + ' · ' + t.status,
+            why: t.status === 'GANADOR' ? 'Formato ganador en Trial Reels (clip fresco + gancho fuerte).' : 'Clip/audio repetido que pegó en el techo de duplicados de IG.',
+            url: '', kind: t.status === 'GANADOR' ? 'good' : 'bad'
+          }));
+          document.getElementById('chartMetricLabel').textContent = 'Trial Reels reales (incluye tanda 29 dic)';
+          document.getElementById('chartBigNum').textContent = '28.000';
+          document.getElementById('chartDelta').textContent = 'T06 "Te falta ORDEN" ganó hoy al tiro';
+        } else if (currentChartMode === 'top10') {
           items = d.top_15_historical.slice(0, 10).map(r => ({ title: r.topic, views: r.views, sub: r.date, why: r.why, url: r.url, kind: 'good' }));
-          document.getElementById('chartMetricLabel').textContent = 'Top 10 Reels Ganadores (últimos 6 meses)';
+          document.getElementById('chartMetricLabel').textContent = 'Top 10 Reels Ganadores (6 meses)';
           document.getElementById('chartBigNum').textContent = '1,1 M';
           document.getElementById('chartDelta').textContent = 'Máximo histórico en IG';
-        } else if (currentChartMode === 'bot10') {
-          items = d.bottom_10_recent.slice(0, 10).map(r => ({ title: r.topic, views: r.views, sub: r.date, why: r.why, url: r.url, kind: 'bad' }));
-          document.getElementById('chartMetricLabel').textContent = '10 Reels con menor alcance (nov–dic 2026)';
-          document.getElementById('chartBigNum').textContent = '4.350 – 8.980';
-          document.getElementById('chartDelta').textContent = 'Necesitan Triple Hook';
+        } else if (currentChartMode === 'buckets') {
+          const all = d.all_reels_exact || [];
+          const b1 = all.filter(r => r.views >= 100000).length;
+          const b2 = all.filter(r => r.views >= 25000 && r.views < 100000).length;
+          const b3 = all.filter(r => r.views >= 10000 && r.views < 25000).length;
+          const b4 = all.filter(r => r.views < 10000).length;
+          items = [
+            { title: '+100K vistas', views: b1, sub: 'Virales masivos', why: b1 + ' Reels superaron las 100.000 vistas.', url: '', kind: 'good' },
+            { title: '25K – 100K', views: b2, sub: 'Alto rendimiento', why: b2 + ' Reels en tramo fuerte (incluye T06 28K).', url: '', kind: 'good' },
+            { title: '10K – 25K', views: b3, sub: 'Promedio base', why: b3 + ' Reels en rango medio orgánico.', url: '', kind: 'yt' },
+            { title: 'Menos de 10K', views: b4, sub: 'A mejorar', why: b4 + ' Reels frenados (casi todos nov–dic sin Triple Hook).', url: '', kind: 'bad' }
+          ];
+          document.getElementById('chartMetricLabel').textContent = 'Distribución de Reels por Tramos de Vistas';
+          document.getElementById('chartBigNum').textContent = all.length + ' Reels';
+          document.getElementById('chartDelta').textContent = 'Datos exactos registrados';
         } else if (currentChartMode === 'youtube') {
           items = d.youtube_top.map(y => ({ title: y.title, views: y.views, sub: 'Duración ' + y.dur, why: y.note, url: 'https://www.youtube.com/watch?v=' + y.id, kind: 'yt' }));
-          document.getElementById('chartMetricLabel').textContent = 'YouTube · Visualizaciones (últimos 28 días)';
+          document.getElementById('chartMetricLabel').textContent = 'YouTube · Visualizaciones (28 días)';
           document.getElementById('chartBigNum').textContent = (d.yt_studio && d.yt_studio.views_28d_label) || '13,7 K';
           document.getElementById('chartDelta').textContent = ((d.yt_studio && d.yt_studio.views_28d_delta) || '+12,6 K') + ' en 28 días';
         } else {
@@ -445,12 +476,12 @@
             ...d.top_15_historical.slice(0, 6).map(r => ({ title: r.topic, views: r.views, sub: r.date, why: r.why, url: r.url, kind: 'good' })),
             ...d.bottom_10_recent.slice(0, 6).map(r => ({ title: r.topic, views: r.views, sub: r.date, why: r.why, url: r.url, kind: 'bad' })),
           ];
-          document.getElementById('chartMetricLabel').textContent = 'Visualizaciones Instagram (últimos 90 días)';
+          document.getElementById('chartMetricLabel').textContent = 'Ganadores Históricos vs. Peores Recientes';
           document.getElementById('chartBigNum').textContent = fmt(d.insights_90d.views);
-          document.getElementById('chartDelta').textContent = d.insights_90d.views_non_followers_pct + '% no seguidores';
+          document.getElementById('chartDelta').textContent = d.insights_90d.views_non_followers_pct + '% no seguidores (90d)';
         }
 
-        renderInspectorItem(items[0]);
+        if (items.length) renderInspectorItem(items[0]);
 
         const valueLabelsPlugin = {
           id: 'valueLabels',
@@ -476,7 +507,7 @@
           data: {
             labels: items.map(i => shortLabel(i.title)),
             datasets: [{
-              label: 'Visualizaciones',
+              label: 'Valor',
               data: items.map(i => i.views),
               backgroundColor: items.map(i => i.kind === 'yt' ? 'rgba(212,175,55,0.82)' : i.kind === 'good' ? 'rgba(43,166,64,0.85)' : 'rgba(248,113,113,0.78)'),
               borderRadius: 5,
@@ -487,13 +518,36 @@
             responsive: true, maintainAspectRatio: false,
             layout: { padding: { top: 22 } },
             onClick: (_, els) => { if (els.length) renderInspectorItem(items[els[0].index]); },
-            plugins: { legend: { display: false }, tooltip: { callbacks: { title: (its) => items[its[0].dataIndex].title, label: (it) => ' ' + fmt(it.raw) + ' vistas' } } },
+            plugins: { legend: { display: false }, tooltip: { callbacks: { title: (its) => items[its[0].dataIndex].title, label: (it) => ' ' + fmt(it.raw) } } },
             scales: {
-              x: { ticks: { color: '#cccccc', font: { size: 11 }, maxRotation: 32, minRotation: 18 }, grid: { display: false } },
-              y: { type: currentChartMode === 'compare' ? 'logarithmic' : 'linear', ticks: { color: '#888', callback: (v) => shortNum(v) }, grid: { color: 'rgba(255,255,255,0.06)' } }
+              x: { ticks: { color: '#cccccc', font: { size: 11 }, maxRotation: 30, minRotation: 15 }, grid: { display: false } },
+              y: { type: (currentChartMode === 'compare' || currentChartMode === 'trials') ? 'logarithmic' : 'linear', ticks: { color: '#888', callback: (v) => shortNum(v) }, grid: { color: 'rgba(255,255,255,0.06)' } }
             }
           }
         });
+      }
+
+      function renderExactReels() {
+        if (!globalData) return;
+        const q = (document.getElementById('reelSearch').value || '').toLowerCase();
+        const sort = document.getElementById('reelSort').value;
+        const flt = document.getElementById('reelFilter').value;
+        let list = [...(globalData.all_reels_exact || [])];
+        if (flt !== 'ALL') list = list.filter(r => r.verdict === flt);
+        if (q) list = list.filter(r => (r.topic + ' ' + r.date + ' ' + r.type).toLowerCase().includes(q));
+        list.sort((a, b) => sort === 'views_asc' ? a.views - b.views : b.views - a.views);
+        document.getElementById('cntExact').textContent = list.length + ' Reels';
+        document.getElementById('exactReelsTable').innerHTML = list.map((r, i) => `
+          <tr>
+            <td>${i+1}</td>
+            <td>${r.date}</td>
+            <td><span class="badge">${r.type}</span></td>
+            <td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${r.verdict==='GANADOR'?'#4ade80':r.verdict==='MEDIO'?'var(--accent)':'var(--warn)'};">${fmt(r.views)}</td>
+            <td><strong>${r.topic}</strong></td>
+            <td><span class="badge ${r.verdict==='GANADOR'?'green':r.verdict==='MEDIO'?'gold':'red'}">${r.verdict}</span></td>
+            <td><a href="${r.url}" target="_blank" style="color:var(--accent);">Ver</a></td>
+          </tr>
+        `).join('');
       }
 
       function copyCaption(btn, text) {
@@ -527,7 +581,7 @@
 
       function renderTrials(list) {
         document.getElementById('trialTable').innerHTML = (list || []).map(t => `
-          <tr><td>${t.date}</td><td><strong>${t.title}</strong></td><td style="font-family:'JetBrains Mono',monospace;">${fmt(t.views)}</td><td>${t.skip_pct}%</td><td>${t.avg_sec} s</td><td style="color:#4ade80;">+${fmt(t.followers)}</td><td><span class="badge ${t.status==='GANADOR'?'green':t.status==='EN PRUEBA'?'gold':'red'}">${t.status}</span></td></tr>
+          <tr><td>${t.date}</td><td><strong>${t.title}</strong></td><td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${fmt(t.views)}</td><td>${t.skip_pct ? t.skip_pct + '%' : '—'}</td><td>${t.avg_sec ? t.avg_sec + ' s' : '—'}</td><td style="color:#4ade80;">${t.followers ? '+' + fmt(t.followers) : '—'}</td><td><span class="badge ${t.status==='GANADOR'?'green':t.status==='EN PRUEBA'?'gold':'red'}">${t.status}</span></td></tr>
         `).join('');
       }
 
@@ -548,10 +602,10 @@
 
       async function addTrial(e) {
         e.preventDefault();
-        const payload = { title: document.getElementById('tTitle').value, views: document.getElementById('tViews').value, skip_pct: document.getElementById('tSkip').value, avg_sec: document.getElementById('tAvg').value, followers: document.getElementById('tFol').value || 0 };
+        const payload = { title: document.getElementById('tTitle').value, views: document.getElementById('tViews').value, skip_pct: document.getElementById('tSkip').value || 0, avg_sec: document.getElementById('tAvg').value || 0, followers: document.getElementById('tFol').value || 0 };
         const res = await fetch('/api/trial-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const out = await res.json();
-        if (out.ok) { renderTrials(out.trial_log); e.target.reset(); }
+        if (out.ok) { globalData.trial_log = out.trial_log; renderTrials(out.trial_log); if (currentChartMode === 'trials') renderExplorerChart(globalData); e.target.reset(); }
       }
 
       async function addScript(e) {
@@ -560,6 +614,24 @@
         const res = await fetch('/api/scripts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const out = await res.json();
         if (out.ok) { renderScripts(out.scripts_bank); e.target.reset(); }
+      }
+
+      async function syncToPhone() {
+        const btn = document.getElementById('syncCloudBtn');
+        const st = document.getElementById('syncStatus');
+        btn.disabled = true; btn.textContent = 'Subiendo...';
+        try {
+          const res = await fetch('/api/sync-github', { method: 'POST' });
+          const out = await res.json();
+          if (out.ok) {
+            st.textContent = 'Actualizado en el celular';
+            btn.textContent = '✅ Subido 24/7';
+            setTimeout(() => { btn.textContent = '☁️ Subir al Celular'; btn.disabled = false; }, 2500);
+          } else { throw new Error(out.error); }
+        } catch (err) {
+          alert('Error al subir: ' + err.message);
+          btn.textContent = '☁️ Subir al Celular'; btn.disabled = false;
+        }
       }
 
       function renderAll(d) {
@@ -573,45 +645,88 @@
         document.getElementById('yt28dDelta').textContent = yt.views_28d_delta;
         document.getElementById('ytSubs').textContent = fmt(yt.subscribers);
         document.getElementById('igFollowers').textContent = fmt(d.account.followers);
-        document.getElementById('igVisits').textContent = fmt(d.insights_90d.profile_visits);
-        document.getElementById('igClicks').textContent = `${d.insights_90d.external_link_taps} (0,4%)`;
+        document.getElementById('igViews90').textContent = fmt(d.insights_90d.views);
+        document.getElementById('igClicks').textContent = `${fmt(d.insights_90d.profile_visits)} / ${d.insights_90d.external_link_taps} (0,4%)`;
 
         const heights = [18, 95, 36, 26, 20, 16, 14, 10, 12, 8, 10, 15, 11, 9, 8, 10, 7, 9, 8, 6];
         document.getElementById('miniBars').innerHTML = heights.map(h => `<span style="height:${h}%"></span>`).join('');
-
-        if (d.computed && d.computed.multiplier) {
-          document.getElementById('multBadge').textContent = `Ganadores rinden ${d.computed.multiplier}x más`;
-        }
 
         renderExplorerChart(d);
 
         document.getElementById('patternsWorks').innerHTML = (d.patterns_works || []).map(p => `<div class="item-card" style="border-left:3px solid var(--ok);"><strong style="color:#4ade80;">${p.area}</strong><div style="color:#d4d4d8;">${p.rule}</div></div>`).join('');
         document.getElementById('patternsFails').innerHTML = (d.patterns_fails || []).map(p => `<div class="item-card" style="border-left:3px solid var(--warn);"><strong style="color:var(--warn);">${p.area}</strong><div style="color:#d4d4d8;">${p.rule}</div></div>`).join('');
-        document.getElementById('fixPlaybook').innerHTML = (d.fix_playbook || []).map(f => `<div class="item-card"><div style="color:var(--warn);font-weight:600;">Antes: ${f.bad}</div><div style="color:var(--muted);font-size:12.5px;">${f.why_bad}</div><div style="color:#e4e4e7;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.22);padding:10px;border-radius:8px;margin-top:4px;"><strong style="color:var(--accent);">Versión ganadora:</strong> ${f.improved}</div></div>`).join('');
-        document.getElementById('top15Table').innerHTML = d.top_15_historical.map((r, i) => `<tr><td>${i+1}</td><td>${r.date}</td><td style="color:#4ade80;font-weight:600;font-family:'JetBrains Mono',monospace;">${fmt(r.views)}</td><td><strong>${r.topic}</strong></td><td style="color:var(--muted);">${r.why}</td><td><a href="${r.url}" target="_blank" style="color:var(--accent);">Ver</a></td></tr>`).join('');
-        document.getElementById('bot10Table').innerHTML = d.bottom_10_recent.map((r, i) => `<tr><td>${i+1}</td><td>${r.date}</td><td style="color:var(--warn);font-weight:600;font-family:'JetBrains Mono',monospace;">${fmt(r.views)}</td><td><strong>${r.topic}</strong></td><td style="color:var(--muted);">${r.why}</td><td><a href="${r.url}" target="_blank" style="color:var(--accent);">Ver</a></td></tr>`).join('');
-        document.getElementById('formatSteps').innerHTML = d.winning_format.map(s => `<div class="step-card"><div class="step-title">${s.step}</div><div style="font-size:13.5px;color:#d4d4d8;">${s.detail}</div></div>`).join('');
-        document.getElementById('refTable').innerHTML = d.referentes.map(r => `<tr><td style="color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;">${r.handle}</td><td>${r.name}</td><td>${r.niche}</td><td><span class="badge">${r.followed?'Seguido':'Brief'}</span></td><td style="color:var(--muted);">${r.takeaway}</td></tr>`).join('');
-        document.getElementById('hooksGrid').innerHTML = d.triple_hooks_bank.map(h => `<div class="item-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="color:var(--accent);">${h.pillar}</strong><span class="badge gold">CTA: ${h.cta}</span></div><div><span style="color:var(--muted);">1. Contexto:</span> ${h.context}</div><div><span style="color:var(--muted);">2. Lean In:</span> ${h.lean_in}</div><div><span style="color:var(--muted);">3. Snapback:</span> <strong>${h.snapback}</strong></div></div>`).join('');
+
+        document.getElementById('historyList').innerHTML = (d.daily_history || []).map(h => `
+          <div class="step-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div class="step-title" style="margin:0;">${h.day}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge">IG: ${fmt(h.followers)}</span>
+                <span class="badge gold">YT: ${fmt(h.yt_subs)} subs · ${fmt(h.yt_48h)} (48h)</span>
+              </div>
+            </div>
+            <div style="font-size:13px;color:#d4d4d8;margin-bottom:8px;">${h.summary}</div>
+            <ul style="padding-left:18px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              ${(h.actions || []).map(a => `<li>${a}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
 
         renderSchedule(d.upload_schedule);
         renderScripts(d.scripts_bank);
         renderTrials(d.trial_log);
+        renderExactReels();
 
-        const inv = d.inventory || { youtube: [], perfil: [], prueba: [] };
-        const allLocal = [...(inv.youtube || []), ...(inv.perfil || []), ...(inv.prueba || [])];
-        document.getElementById('gridLocalAll').innerHTML = allLocal.map(v => `<div class="video-card"><video controls preload="metadata" src="${v.url}"></video><div style="font-size:13px;font-weight:600;word-break:break-word;">${v.name}</div><div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;">${v.sizeMB} MB</div></div>`).join('');
+        document.getElementById('hooksGrid').innerHTML = (d.triple_hooks_bank || []).map(h => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="color:var(--accent);">${h.pillar}</strong><span class="badge gold">CTA: ${h.cta}</span></div>
+            <div><span style="color:var(--muted);">1. Contexto:</span> ${h.context}</div>
+            <div><span style="color:var(--muted);">2. Lean In:</span> ${h.lean_in}</div>
+            <div><span style="color:var(--muted);">3. Snapback:</span> <strong>${h.snapback}</strong></div>
+          </div>
+        `).join('');
+
+        document.getElementById('formatSteps').innerHTML = (d.winning_format || []).map(s => `<div class="step-card"><div class="step-title">${s.step}</div><div style="font-size:13.5px;color:#d4d4d8;">${s.detail}</div></div>`).join('');
+
+        if (d.funnel) {
+          document.getElementById('offerBox').innerHTML = `
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px;">${d.funnel.offer_name}</div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:12px;"><strong>Público:</strong> ${d.funnel.target_audience}</div>
+            <ul style="padding-left:18px;font-size:13px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px;">
+              ${d.funnel.includes.map(x => `<li>${x}</li>`).join('')}
+            </ul>
+          `;
+          document.getElementById('funnelStages').innerHTML = d.funnel.stages.map(s => `
+            <div class="item-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong>${s.stage}</strong><span class="badge gold">${s.value}</span></div><div style="font-size:12.5px;color:var(--muted);">${s.note}</div></div>
+          `).join('');
+        }
+
+        document.getElementById('fixPlaybook').innerHTML = (d.fix_playbook || []).map(f => `<div class="item-card"><div style="color:var(--warn);font-weight:600;">Antes: ${f.bad}</div><div style="color:var(--muted);font-size:12.5px;">${f.why_bad}</div><div style="color:#e4e4e7;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.22);padding:10px;border-radius:8px;margin-top:4px;"><strong style="color:var(--accent);">Versión ganadora:</strong> ${f.improved}</div></div>`).join('');
+        document.getElementById('refTable').innerHTML = (d.referentes || []).map(r => `<tr><td style="color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;">${r.handle}</td><td>${r.name}</td><td>${r.niche}</td><td style="color:var(--muted);">${r.takeaway}</td></tr>`).join('');
+
+        if (!IS_CLOUD) {
+          const inv = d.inventory || { youtube: [], perfil: [], prueba: [] };
+          const allLocal = [...(inv.youtube || []), ...(inv.perfil || []), ...(inv.prueba || [])];
+          document.getElementById('gridLocalAll').innerHTML = allLocal.map(v => `<div class="video-card"><video controls preload="metadata" src="${v.url}"></video><div style="font-size:13px;font-weight:600;word-break:break-word;">${v.name}</div><div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;">${v.sizeMB} MB</div></div>`).join('');
+        }
       }
 
-      function loadData() { const d = {"updated_at": "29-12-2026, 14:32:14 CLST", "account": {"handle": "@carlosmindcash", "youtube": "@carlosmindcash_ (61 videos)", "name": "Carlos Sánchez | Finanzas y Negocios", "followers": 210110, "following": 388, "posts": 67, "offer": "Mentoría de 3 meses — $497.000 CLP (Zoom semanal, asesorías 1:1, comunidad Skool y juntas presenciales)", "drive_folder": "https://drive.google.com/drive/folders/13rQ47ErSAbGSDr9Zz-o2awhpdg7rlEKw"}, "insights_90d": {"views": 7696416, "views_ig": 6681704, "views_fb": 1014712, "views_followers_pct": 45.6, "views_non_followers_pct": 54.4, "viewers": 1764355, "interactions": 332149, "interactions_non_followers_pct": 72, "accounts_engaged": 209006, "profile_visits": 37022, "external_link_taps": 149, "reels_views_pct": 69.8, "reels_interactions_pct": 86.5}, "insights_30d": {"views": 2261595, "views_non_followers_pct": 59.6, "viewers": 882885, "interactions": 142047, "interactions_non_followers_pct": 78.7, "profile_visits": 11923, "auto_translations_pct": 19.9, "peak_hours_cl": "21:00 a 00:00 CLST (publicar entre 19:30 y 20:45)"}, "youtube_top": [{"id": "knymTLCp5Tc", "title": "Cómo construir propiedades con dinero del banco", "dur": "16:29", "views": 1400, "note": "#1 más visto del canal — apalancamiento bancario"}, {"id": "3Ly-hh_9KYw", "title": "Me compré mi primer Lamborghini en Chile", "dur": "4:31", "views": 1300, "note": "#2 más visto — prueba de estatus y activos"}, {"id": "w12tGdI677M", "title": "Mastermind 2026: Tres días que cambian tu mentalidad con el dinero", "dur": "30:18", "views": 1000, "note": "Autoridad y comunidad presencial"}, {"id": "EWXbkplTZpo", "title": "Clase Secreta — CarlosMindCash", "dur": "3:37", "views": 664, "note": "Mapa de riqueza — ya editado como YT_R03"}, {"id": "6OOhU0aTQr8", "title": "Clase 1: Los 5 errores que destruyen las ganancias de tu negocio", "dur": "54:13", "views": 288, "note": "Material para serie de 5 Reels enfocados en pymes"}, {"id": "qGPQfJ7hs64", "title": "Clase 2: Fórmula maestra para multiplicar ganancias sin depender de tu tiempo", "dur": "56:26", "views": 199, "note": "Escalado y delegación para dueños de negocio"}, {"id": "VpsZTvTBRSw", "title": "Cómo tomar el control total de tus finanzas y dejar de perder dinero", "dur": "14:00", "views": 65, "note": "Ya editado como YT_R04 ($50M sin excedente)"}, {"id": "qUBFC5pPvbs", "title": "Cómo saber si tu negocio tiene futuro o estás perdiendo tiempo y dinero", "dur": "7:58", "views": 60, "note": "Ya editados como YT_R01 y YT_R02 (caso minimarket)"}], "top_15_historical": [{"code": "DdzxxlVpto8", "views": 1100000, "date": "27 sep 2026", "topic": "El banco NO quiere que sepas esto (Split Screen)", "why": "Gancho contrarian + pizarra con cifras exactas + pantalla dividida", "url": "https://www.instagram.com/carlosmindcash/reel/DdzxxlVpto8/"}, {"code": "DbJbkOcJsAH", "views": 902000, "date": "23 jul 2026", "topic": "El sistema no quiere que sepas esto sobre educación financiera", "why": "Guion ganador con enfoque directo sobre apalancamiento bancario", "url": "https://www.instagram.com/carlosmindcash/reel/DbJbkOcJsAH/"}, {"code": "TRIAL_15DIC", "views": 722228, "date": "15 dic 2026", "topic": "Trial Reel: Lamborghini azul + cabañas ($50.000/día = $1M libre)", "why": "99,9% no seguidores, 21,6% omisiones y +1.371 seguidores nuevos", "url": "https://www.instagram.com/insights/media/4052788858960956806/"}, {"code": "De-f557p2fk", "views": 713000, "date": "26 oct 2026", "topic": "Así cambié 1 auto por 10 hectáreas", "why": "Historia concreta de alto contraste (auto convertido en activo inmobiliario)", "url": "https://www.instagram.com/carlosmindcash/reel/De-f557p2fk/"}, {"code": "Da_95hRg4GL", "views": 592000, "date": "20 jul 2026", "topic": "Aconsejo a un niño emprendedor de 11 años", "why": "Interacción real en terreno y emoción genuina", "url": "https://www.instagram.com/carlosmindcash/reel/Da_95hRg4GL/"}, {"code": "DaExQvXMEMx", "views": 357000, "date": "26 jun 2026", "topic": "Porsche Cayenne y trueque por propiedad en Chiloé", "why": "Lujo + negocio real en Chile con giro inesperado", "url": "https://www.instagram.com/carlosmindcash/reel/DaExQvXMEMx/"}, {"code": "DfLTcs5pftC", "views": 339000, "date": "31 oct 2026", "topic": "Reel viral de alto alcance (sin texto largo en descripción)", "why": "Gancho visual inmediato en pantalla sin depender del caption", "url": "https://www.instagram.com/carlosmindcash/reel/DfLTcs5pftC/"}, {"code": "Da6kESXJuKe", "views": 213000, "date": "19 jul 2026", "topic": "Reel viral de julio", "why": "Alto ritmo visual y retención en los primeros 3 segundos", "url": "https://www.instagram.com/carlosmindcash/reel/Da6kESXJuKe/"}, {"code": "DcM1z9sJ7o4", "views": 210000, "date": "18 ago 2026", "topic": "Mi mujer (estilo de vida y éxito)", "why": "Conexión humana y aspiración real", "url": "https://www.instagram.com/carlosmindcash/reel/DcM1z9sJ7o4/"}, {"code": "DbMUS3epfyE", "views": 175000, "date": "24 jul 2026", "topic": "Mi Lamborghini fue mi mayor activo", "why": "Frase contraintuitiva que genera debate en comentarios", "url": "https://www.instagram.com/carlosmindcash/reel/DbMUS3epfyE/"}, {"code": "Dcw0XbTpUh5", "views": 145000, "date": "01 sep 2026", "topic": "Éramos pobres, pero no pobrecitos", "why": "Frase polarizante con altísima tasa de compartidos", "url": "https://www.instagram.com/carlosmindcash/reel/Dcw0XbTpUh5/"}, {"code": "DfBAP4FJQKT", "views": 137000, "date": "oct 2026", "topic": "Así hice que mi Lamborghini trabaje para mí", "why": "Gancho de superauto conectado a lección financiera", "url": "https://www.instagram.com/carlosmindcash/reel/DfBAP4FJQKT/"}, {"code": "Dat2tC6shfd", "views": 120000, "date": "14 jul 2026", "topic": "Así es como los ricos hacen dinero con la deuda", "why": "Curiosidad + mecanismo financiero replicable", "url": "https://www.instagram.com/carlosmindcash/reel/Dat2tC6shfd/"}, {"code": "Dbo_2sIM1pp", "views": 109000, "date": "04 ago 2026", "topic": "Así fue como compré mi Lamborghini", "why": "Aspiración + explicación de activos", "url": "https://www.instagram.com/carlosmindcash/reel/Dbo_2sIM1pp/"}, {"code": "Dg0Y-xdSYnY", "views": 107000, "date": "11 dic 2026", "topic": "No todas las deudas te empobrecen (Banco Santander)", "why": "Noticia bancaria actual en Chile + deuda buena", "url": "https://www.instagram.com/carlosmindcash/reel/Dg0Y-xdSYnY/"}], "bottom_10_recent": [{"code": "Dhf5ubev-0q", "views": 4350, "date": "28 dic 2026", "topic": "No existen malos emprendedores...", "why": "Arranque frío sin gancho visual; solo 31 likes y 0 comentarios", "url": "https://www.instagram.com/carlosmindcash/reel/Dhf5ubev-0q/"}, {"code": "Dhbd4RaSU4t", "views": 5999, "date": "26 dic 2026", "topic": "Colaboración @mindcashcarlos sin gancho fuerte", "why": "Sin tensión ni promesa clara en los primeros 3 segundos", "url": "https://www.instagram.com/carlosmindcash/reel/Dhbd4RaSU4t/"}, {"code": "DhAZborxyEP", "views": 6786, "date": "16 dic 2026", "topic": "Aprende de quien está donde tú quieres estar...", "why": "Frase motivacional genérica sin caso práctico", "url": "https://www.instagram.com/carlosmindcash/reel/DhAZborxyEP/"}, {"code": "DglJLq2sePL", "views": 6831, "date": "05 dic 2026", "topic": "El sueño de muchos hijos es regalarle una casa a su madre...", "why": "Tema genérico sin dolor financiero ni gancho de negocio", "url": "https://www.instagram.com/carlosmindcash/reel/DglJLq2sePL/"}, {"code": "DgscIxqRQNX", "views": 6998, "date": "08 dic 2026", "topic": "Soñar es imaginar la vida que quieres...", "why": "Motivación abstracta sin cifras ni prueba real", "url": "https://www.instagram.com/carlosmindcash/reel/DgscIxqRQNX/"}, {"code": "Dg_AEHMSivM", "views": 8021, "date": "15 dic 2026", "topic": "Los malos entornos y los malos hábitos...", "why": "Sin prueba visual ni ejemplo concreto de empresa", "url": "https://www.instagram.com/carlosmindcash/reel/Dg_AEHMSivM/"}, {"code": "DgKswj2xV61", "views": 8561, "date": "25 nov 2026", "topic": "El dinero es una consecuencia del valor...", "why": "Filosofía general sin dolor concreto de pyme", "url": "https://www.instagram.com/carlosmindcash/reel/DgKswj2xV61/"}, {"code": "DhEOI7ly_1Y", "views": 8597, "date": "dic 2026", "topic": "Apalancamiento bancario para propiedades", "why": "Buen tema, pero empaquetado sin contraste visual en 0–3 s", "url": "https://www.instagram.com/carlosmindcash/reel/DhEOI7ly_1Y/"}, {"code": "DhTesdPy-jW", "views": 8894, "date": "23 dic 2026", "topic": "La deuda buena es la mejor herramienta...", "why": "Faltó Triple Hook y cifras en pesos chilenos en pantalla", "url": "https://www.instagram.com/carlosmindcash/reel/DhTesdPy-jW/"}, {"code": "Dg51Refyo7Y", "views": 8980, "date": "13 dic 2026", "topic": "Emprendedores, estamos en la recta final del año", "why": "Saludo motivacional de fin de año con baja retención", "url": "https://www.instagram.com/carlosmindcash/reel/Dg51Refyo7Y/"}], "referentes": [{"handle": "@bigshortmedia", "name": "BIGSHORTMEDIA (Referencia viral)", "niche": "Ganchos virales y marketing de contenido", "followed": false, "takeaway": "5 fórmulas de hooks virales (1,3M a 59,8M vistas) + CTA 'Mándame este video por DM con la palabra X' (4.036 comentarios)."}, {"handle": "@kinginz", "name": "Kinginz", "niche": "Estilo visual de alto estatus y ritmo", "followed": false, "takeaway": "Edición limpia, planos de lujo, subtítulos sobrios y energía aspiracional."}, {"handle": "@itsmaurito", "name": "ItsMaurito", "niche": "Estilo de vida, negocios y edición viral", "followed": false, "takeaway": "Ganchos rápidos con diálogos y escenas de lujo con cortes dinámicos."}, {"handle": "@lladosfitness", "name": "Amadeo Llados", "niche": "Coaching, lujo y polarización", "followed": true, "takeaway": "Polarización directa y autos deportivos como imán en los primeros 2 segundos."}, {"handle": "@margaritapasos", "name": "Margarita Pasos", "niche": "Ventas, negocios y mentalidad", "followed": true, "takeaway": "Claridad total en consejos prácticos para empresarios y venta consultiva."}, {"handle": "@grantcardone", "name": "Grant Cardone", "niche": "Bienes raíces, ventas y apalancamiento", "followed": true, "takeaway": "Cifras concretas de deuda buena, flujo de caja y propiedades que se pagan solas."}, {"handle": "@tittogalvez", "name": "Titto Gálvez", "niche": "Empresarios, pymes e inversión", "followed": true, "takeaway": "Habla directo a dueños de negocios físicos y pymes en Latinoamérica."}, {"handle": "@adrikastel", "name": "Adri Kastel", "niche": "Marca personal y negocios", "followed": true, "takeaway": "Guiones estructurados que convierten audiencia orgánica en clientes de mentoría."}, {"handle": "@preguntasdenegocios", "name": "Iván Martínez", "niche": "Entrevistas a empresarios en terreno", "followed": true, "takeaway": "Referencia directa para la serie de Carlos entrevistando dueños de minimarkets y pymes."}, {"handle": "@vipalfredovlza", "name": "Alfredo Valenzuela", "niche": "Superautos y emprendimiento", "followed": true, "takeaway": "Uso de autos de lujo como puente visual hacia historias de negocios reales."}, {"handle": "@laingarciacalvo", "name": "Lain García Calvo", "niche": "Desarrollo personal y eventos", "followed": true, "takeaway": "Prueba social con eventos presenciales y comunidad (similar a la Mastermind)."}, {"handle": "@cristinatapiac", "name": "Cristina Tapia", "niche": "Negocios digitales (Chile)", "followed": true, "takeaway": "Lenguaje cercano chileno enfocado en resultados y monetización."}, {"handle": "@yerkovandiest", "name": "Yerko Van-diest (Alumno)", "niche": "Máquinas expendedoras (Puerto Montt)", "followed": true, "takeaway": "Caso real de alumno que pasó de minimarket a $1M por máquina (prueba social)."}], "triple_hooks_bank": [{"pillar": "Fórmula 1 · ¿Qué es mejor? (11,5M)", "context": "¿Qué es mejor para un dueño de negocio en Chile:", "lean_in": "pagarte sueldo desde el primer mes o reinvertir el 100% en la caja?", "snapback": "La respuesta define si en 2 años quebras o escalas.", "cta": "ORDEN"}, {"pillar": "Fórmula 2 · ¿Cuál es la diferencia? (2,3M)", "context": "¿Cuál es la diferencia entre un negocio que factura $50M y queda en cero,", "lean_in": "y otro que factura $10M pero le deja al dueño libertad real?", "snapback": "No es vender más: es el control de salidas y excedentes.", "cta": "MENTORÍA"}, {"pillar": "Fórmula 3 · Si vas a hacer X... (59,8M)", "context": "Si vas a pedir un crédito al banco para tu negocio o propiedad,", "lean_in": "primero mira este video antes de firmar,", "snapback": "porque un solo error de estructura te puede costar 10 años de trabajo.", "cta": "CRÉDITO"}, {"pillar": "Fórmula 4 · Empezar de cero (1,3M)", "context": "Si tuviera que empezar un negocio desde cero en Chile hoy,", "lean_in": "estas son las 3 primeras reglas que aplicaría con mi dinero", "snapback": "para no quedar atrapado 12 horas atendiendo el mesón.", "cta": "NEGOCIO"}, {"pillar": "Fórmula 5 · ¿Sabías qué pasa si...? (5,5M)", "context": "¿Sabías qué le pasa a tu pyme o minimarket", "lean_in": "si le sacas plata de la caja todos los días para tus gastos personales?", "snapback": "Matas tu flujo de caja aunque vendas todos los días.", "cta": "ORDEN"}, {"pillar": "Orden Financiero Pyme", "context": "Si tu negocio vende todos los días...", "lean_in": "...pero a fin de mes tu cuenta personal sigue igual...", "snapback": "...tu problema NO es vender más, es que estás mezclando la caja.", "cta": "ORDEN"}, {"pillar": "Autoempleado vs. Dueño", "context": "Si trabajas 12 horas en tu negocio...", "lean_in": "...y si te vas una semana todo se frena...", "snapback": "...no tienes una empresa, te compraste un empleo caro.", "cta": "MENTORÍA"}, {"pillar": "Facturación vs. Utilidad", "context": "Un alumno facturaba $50 millones al mes...", "lean_in": "...pero al revisar sus números no le quedaba excedente...", "snapback": "...vender mucho sin control solo te acelera la quiebra.", "cta": "ORDEN"}, {"pillar": "Entrevista Minimarket", "context": "Le pregunté al dueño de este minimarket cuánto gana libre...", "lean_in": "...y su respuesta es el error que frena al 90% de las pymes...", "snapback": "...se paga sueldo antes de separar proveedores e impuestos.", "cta": "NEGOCIO"}, {"pillar": "Deuda Buena", "context": "Le tienes miedo a pedir un crédito al banco...", "lean_in": "...mientras los ricos usan ese mismo dinero para comprar activos...", "snapback": "...la deuda no te empobrece, te empobrece comprar pasivos.", "cta": "CRÉDITO"}, {"pillar": "Sueldo del Dueño", "context": "Los negocios chicos no mueren por falta de clientes...", "lean_in": "...mueren cuando el dueño le rasguña la caja todos los días...", "snapback": "...si no respetas el capital de tu empresa, nunca vas a escalar.", "cta": "ORDEN"}], "winning_format": [{"step": "0:00 – 0:03 | Triple Hook de Kallaway", "detail": "Contexto (filtra dueños de negocio) + Lean In (dolor real en pesos chilenos) + Snapback (giro contraintuitivo). Sobre B-roll de lujo o entrevista en local, con texto legible dentro de y = 435–565."}, {"step": "0:03 – 0:38 | Desarrollo Práctico (Cero Historia Personal)", "detail": "Una sola idea clara y accionable de finanzas, orden, delegación o deuda buena. Cifras en CLP, cortes visuales cada 3–5 s y colorización limpia de alto contraste."}, {"step": "Subtítulos Normales y Encuadre Blindado", "detail": "Subtítulos normales (sin karaoke) en caja oscura de alto contraste (100% legibles sobre polera blanca) en y = 1240–1375 y x < 875. Zonas muertas intocables: arriba 0–420 px, abajo 1500–1920 px y derecha x > 900 px. Regla estricta: nunca cortar cabeza ni rostro."}, {"step": "Audio Optimizado para Traducciones Automáticas", "detail": "Voz de Carlos limpia y dominante; música viral (OPR / Skins) a -16 dB / -20 dB bajo la voz (subiendo solo en el gancho inicial) para conservar el 19,9% de visualizaciones internacionales gratis."}, {"step": "0:38 – 0:48 | CTA a la Mentoría ($497.000 CLP)", "detail": "Botón dorado/negro en y = 1395–1480 y x < 875 con palabra clave única (ORDEN, MENTORÍA, NEGOCIO o CRÉDITO) para convertir visitas al perfil en conversaciones por DM."}], "trial_log": [{"date": "15 dic 2026", "title": "Lamborghini azul + cabañas ($50.000/día)", "views": 722228, "skip_pct": 21.6, "avg_sec": 38, "followers": 1371, "status": "GANADOR"}, {"date": "23 dic 2026", "title": "Trial Reel 23 de diciembre", "views": 51400, "skip_pct": 28, "avg_sec": 29, "followers": 180, "status": "GANADOR"}, {"date": "dic 2026", "title": "Resubida idéntica (solo zoom y color)", "views": 1550, "skip_pct": 54.2, "avg_sec": 12, "followers": 3, "status": "DESCARTAR"}], "scripts_bank": [{"id": "G01", "title": "La Matemática de $50M sin Ganancia (Animado)", "format": "Video Animado (Motion Graphics)", "status": "LISTO PARA PRODUCIR", "hook": "Un dueño de negocio facturaba $50 millones al mes... pero a fin de mes no le quedaba nada. Te muestro en 30 segundos por qué.", "body": "Animación en pantalla: $50M entran → -$32M proveedores → -$10M arriendo y sueldos → -$6M gastos personales mezclados en la caja → $2M o en rojo. Regla de Carlos: 1) Separa tu sueldo fijo, 2) Anota cada salida por categoría, 3) Protege el excedente para reinvertir en activos.", "cta": "Comenta ORDEN si quieres aplicar este sistema en tu negocio dentro de la mentoría."}, {"id": "G02", "title": "Cómo 1 Crédito de $5M se Convierte en 10 Propiedades (Animado)", "format": "Video Animado (Motion Graphics)", "status": "LISTO PARA PRODUCIR", "hook": "El banco no quiere que entiendas esta matemática simple: cuota $250.000 vs. arriendo $300.000.", "body": "Gráfica animada paso a paso: Terreno 3.000 m² → Casa 1 ($5M) se paga sola y deja $50K libres → Casa 2 + excedente liquidan Casa 1 → $300K libres → 3 bancos en 30 días ($15M + $15M + $15M) → 10 propiedades generando flujo de caja mensual.", "cta": "Comenta CRÉDITO y te muestro cómo estructurar deuda buena en la mentoría."}, {"id": "G03", "title": "Entrevista Relámpago a Dueño de Minimarket", "format": "Entrevista en Terreno + B-Roll", "status": "IDEA EN CURSO", "hook": "Le pregunté al dueño de este minimarket cuántas horas trabaja al día y cuánto le queda libre real...", "body": "1) ¿Cuántas horas abres al día? 2) ¿Si te enfermas 1 semana, el negocio sigue vendiendo? 3) Consejo directo de Carlos en 15 segundos sobre cómo ordenar caja y delegar el mesón sin que le roben ni se caigan las ventas.", "cta": "Comenta NEGOCIO si tienes local propio y quieres dejar de ser autoempleado."}], "patterns_works": [{"area": "Gancho 0–3 s", "rule": "Contraste visual inmediato (Lambo, Ferrari, Porsche, cabañas o entrevista real) + cifra concreta en CLP o pregunta aspiracional."}, {"area": "Tema central", "rule": "Mecanismos concretos de deuda buena, apalancamiento bancario, flujo de caja y casos reales de dueños de negocio (minimarket, propiedades, activos)."}, {"area": "Ritmo y formato", "rule": "Split screen dinámico, pizarra con números exactos o animaciones limpias (26–60 s) con cambios visuales cada 3–5 s."}, {"area": "Alcance orgánico", "rule": "Trial Reels con hook nuevo + voz limpia por encima de música viral baja (OPR / Skins) para activar el 19,9% de traducciones automáticas."}], "patterns_fails": [{"area": "Gancho 0–3 s", "rule": "Arranques fríos hablando a cámara sin tensión visual ni promesa clara (clavan el alcance entre 4K y 8K vistas)."}, {"area": "Tema central", "rule": "Frases motivacionales genéricas ('soñar es imaginar', 'recta final del año') que suenan a coaching común y no filtran a dueños de negocio."}, {"area": "Edición y UI", "rule": "Textos en zona muerta (arriba de 420 px o abajo de 1500 px), letras blancas sin contraste sobre polera blanca o encuadres que cortan la cabeza."}, {"area": "Repetición", "rule": "Resubir el mismo video a Trial Reels cambiando solo zoom/color (techo de 1.3K–1.7K vistas) y cerrar sin palabra clave a DM."}], "fix_playbook": [{"bad": "Reel del 28 dic (4.350 vistas) — «No existen malos emprendedores...»", "why_bad": "Arranca hablando plano, sin contraste visual ni cifra en pantalla. Solo 31 likes y 0 comentarios.", "improved": "Triple Hook 0–3 s sobre B-roll de lujo: «Si tu negocio vende todos los días pero nunca ves la ganancia, NO eres mal emprendedor: estás mezclando la caja.» + gráfica animada + CTA «ORDEN»."}, {"bad": "Reels de deuda buena y apalancamiento (8.500–8.900 vistas)", "why_bad": "El tema SÍ es ganador (otros iguales hicieron 107K–1,1M), pero faltó gancho visual inicial y cifras en pesos chilenos.", "improved": "Abrir con Porsche/cabañas + número grande: «Cuota $250.000 vs. Arriendo $300.000: así haces que el banco pague tus activos.» + subtítulos de alto contraste + CTA «CRÉDITO»."}, {"bad": "Reels motivacionales de diciembre (6.700–7.000 vistas)", "why_bad": "Frases generales («soñar es imaginar...», «aprende de quien está donde quieres...») sin dolor real de empresario.", "improved": "Reemplazar frases abstractas por casos reales con cifras (ej. alumno de minimarket a $1M por máquina, o el caso de $50M/mes sin excedente) + CTA «MENTORÍA»."}, {"bad": "37.022 visitas al perfil en 90 días → solo 149 clics al enlace (0,4%)", "why_bad": "Se pierde el 99,6% del tráfico interesado porque los Reels no cierran con una acción directa.", "improved": "Cerrar el 100% de los Reels con un llamado a la acción visible pidiendo una palabra clave («ORDEN», «MENTORÍA», «NEGOCIO») para responder por DM y agendar."}], "upload_schedule": [{"order": 1, "date": "HOY · Mar 29 dic", "time": "19:30 CLST", "channel": "Trial Reel (IG)", "priority": "HOY", "file": "T01_Prueba_Lambo_Cashflow_50kDia_V2.mp4", "title": "Lambo azul + Cabañas ($1.000.000 libre al mes)", "why": "Replica el ADN del ganador de 722K vistas y +1.371 seguidores con nuevo hook visual.", "cta": "CASA", "caption": "La libertad financiera no está en un empleo 🚫 Comenta \"CASA\" y te muestro cómo estructurar tus primeros activos.", "drive_url": "https://drive.google.com/file/d/1e-jZxDcVT1yIbXpvnT8CRRqSoqTITIHB/view"}, {"order": 2, "date": "HOY · Mar 29 dic", "time": "20:30 CLST", "channel": "Perfil Principal (IG)", "priority": "HOY", "file": "YT_R04_Factura_50M_Sin_Excedente.mp4", "title": "Facturaba $50M/mes pero no le quedaba excedente", "why": "Imán directo para dueños de negocio y conversión a la Mentoría ($497.000 CLP).", "cta": "ORDEN", "caption": "Vender mucho NO significa ganar plata. Si tu negocio factura pero a fin de mes no ves excedente, comenta \"ORDEN\" y te cuento cómo lo trabajamos en la mentoría 👇", "drive_url": "https://drive.google.com/file/d/1tCBZS0e8bjTdTtXgk8DsFj0tV4Z_niG_/view"}, {"order": 3, "date": "Jue 31 dic", "time": "19:45 CLST", "channel": "Trial Reel (IG) + TikTok", "priority": "PRÓXIMO", "file": "YT_R02_Minimarket_A_1Millon_Por_Maquina.mp4", "title": "De minimarket familiar a $1M/mes por máquina", "why": "Caso real de alumno ideal para dueños de negocios de barrio (altos guardados y compartidos).", "cta": "NEGOCIO", "caption": "Tenía un minimarket que lo tenía atrapado y hoy genera $1M por máquina sin depender de su tiempo. Comenta \"NEGOCIO\" si quieres escalar el tuyo 👇", "drive_url": "https://drive.google.com/file/d/1Hry-GpnWJnUSU_BkQwn0G0gr0aSsJqe_/view"}, {"order": 4, "date": "Vie 01 ene", "time": "20:15 CLST", "channel": "Perfil Principal (IG)", "priority": "PROGRAMADO", "file": "P01_Lambo_A_10_Casas_OPR.mp4", "title": "De Lambo azul a 10 casas con dinero del banco", "why": "Fusiona los dos mayores virales históricos de la cuenta (722K + 1,1M vistas).", "cta": "CRÉDITO", "caption": "El banco no quiere que entiendas cómo funciona el apalancamiento real. Comenta \"CRÉDITO\" para ver el paso a paso 👇", "drive_url": "https://drive.google.com/file/d/1CcTXh1ygxxdxw-ImjKs-Jnexi_zjLmQe/view"}, {"order": 5, "date": "Sáb 02 ene", "time": "19:45 CLST", "channel": "Trial Reel (IG)", "priority": "PROGRAMADO", "file": "YT_R03_Clase_Secreta_No_Mates_Tu_Riqueza.mp4", "title": "Clase Secreta: Primero activos, después lujos", "why": "Duración corta (40 s = alta retención) con Porsche naranjo + regla financiera de reinversión.", "cta": "MENTORÍA", "caption": "Cuando tu negocio empieza a ganar plata, el peor error es gastarla antes de crear activos. Comenta \"MENTORÍA\" si quieres armar tu plan financiero 👇", "drive_url": "https://drive.google.com/file/d/1bDuxNJdKQPfk3n0Yu5NqPDS_4SD_Fqoe/view"}, {"order": 6, "date": "Lun 04 ene", "time": "20:15 CLST", "channel": "Perfil Principal (IG)", "priority": "PROGRAMADO", "file": "YT_R01_Esclavo_De_Tu_Negocio.mp4", "title": "¿Dueño de negocio o esclavo de tu local?", "why": "Ataca el dolor directo del autoempleado que no puede tomarse una semana libre.", "cta": "MENTORÍA", "caption": "Si te vas una semana y tu negocio se frena, no tienes una empresa: te compraste un empleo. Comenta \"MENTORÍA\" para ordenar tus finanzas y delegar con estructura 👇", "drive_url": "https://drive.google.com/file/d/1K6E1DI6X6XGaiFdi_4uXhiAAWWaf1UH8/view"}, {"order": 7, "date": "Mar 05 ene", "time": "19:45 CLST", "channel": "Perfil Principal (IG)", "priority": "PROGRAMADO", "file": "P03_El_Truco_30_Dias_SplitInvertido.mp4", "title": "El vacío de 30 días de los bancos (Split Screen)", "why": "Formato renovado con Ferrari + Porsche arriba y pizarra limpia abajo sin cortes de rostro.", "cta": "CRÉDITO", "caption": "De 0 a 10 propiedades usando deuda buena con orden. Comenta \"CRÉDITO\" para recibir el detalle 👇", "drive_url": "https://drive.google.com/file/d/1vsQ9hL3pkdQlpfclpJBuhfZ3s-R3NgIA/view"}, {"order": 8, "date": "Jue 07 ene", "time": "20:15 CLST", "channel": "Perfil Principal (IG)", "priority": "PROGRAMADO", "file": "P02_Tour_Cabanas_Hook_Porsche_Skins.mp4", "title": "De 1 crédito a 10 cabañas (Tour real)", "why": "Prueba social tangible con hook de Porsche y recorrido de las 2,5 hectáreas.", "cta": "GUARDA", "caption": "Primero los activos, después los deportivos. Guarda este video antes de pedir tu próximo crédito 👇", "drive_url": "https://drive.google.com/file/d/17jlcJvBHhayVZmekMiu41-k_1VaZj2YL/view"}, {"order": 9, "date": "Sáb 09 ene", "time": "20:00 CLST", "channel": "Perfil Principal (IG)", "priority": "PROGRAMADO", "file": "P04_Deuda_Buena_Ferrari_Y_Cabanas_OPR.mp4", "title": "Así funciona la deuda buena (Ferrari + Cabañas)", "why": "Cierra la semana reforzando apalancamiento bancario y activos reales.", "cta": "DEUDA", "caption": "No todas las deudas te empobrecen. Aprende a usar el dinero del banco a tu favor. Comenta \"DEUDA\" 👇", "drive_url": "https://drive.google.com/file/d/1Ww5v6NT3QIZ9JXGwg-eVh-ceBu2dMYRe/view"}], "yt_studio": {"views_28d": 13700, "views_28d_label": "13,7 K", "views_28d_delta": "+12,6 K", "views_48h": 2474, "subscribers": 501, "videos_total": 61}, "inventory": {"perfil": [], "prueba": [], "youtube": []}}; renderAll(d); }
-
-      async function forceSync() {
-        try { const res = await fetch('/api/sync', { method: 'POST' }); const out = await res.json(); if (out.ok && out.data) renderAll(out.data); countdownSec = 300; } catch { loadData(); }
+      async function loadData() {
+        const url = IS_CLOUD ? `./data/analytics.json?t=${Date.now()}` : `/api/data?t=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        const d = await res.json();
+        renderAll(d);
+        countdownSec = 300;
       }
+
+      // Recarga automática al volver a la pestaña
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') loadData();
+      });
 
       setInterval(() => {
         countdownSec--;
-        if (countdownSec <= 0) { forceSync(); countdownSec = 300; }
+        if (countdownSec <= 0) { loadData(); countdownSec = 300; }
         const m = String(Math.floor(countdownSec / 60)).padStart(2, '0');
         const s = String(countdownSec % 60).padStart(2, '0');
         const el = document.getElementById('syncTimer');
