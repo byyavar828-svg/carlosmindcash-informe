@@ -1,10 +1,10 @@
 {
-  "updated_at": "29-12-2026, 16:01:13 CLST",
+  "updated_at": "30-12-2026, 17:54:03 CLST",
   "account": {
     "handle": "@carlosmindcash",
-    "youtube": "@carlosmindcash_ (61 videos)",
+    "youtube": "@carlosmindcash_ (104 videos)",
     "name": "Carlos Sánchez | Finanzas y Negocios",
-    "followers": 210110,
+    "followers": 210188,
     "following": 388,
     "posts": 67,
     "offer": "Mentoría de 3 meses — $497.000 CLP (Zoom semanal, asesorías 1:1, comunidad Skool y juntas presenciales)",
@@ -37,24 +37,59 @@
   },
   "youtube_top": [
     {
+      "id": "ZHXteG45GPo",
+      "title": "Aprende a trabajar con deuda buena y crear activos reales",
+      "dur": "1:03",
+      "views": 1545,
+      "note": "Short publicado el 27 dic 2026 — entre los más vistos de los últimos 28 días"
+    },
+    {
       "id": "knymTLCp5Tc",
       "title": "Cómo construir propiedades con dinero del banco",
       "dur": "16:29",
-      "views": 1400,
-      "note": "#1 más visto del canal — apalancamiento bancario"
+      "views": 1408,
+      "note": "Video largo más visto del canal — apalancamiento bancario"
+    },
+    {
+      "id": "KCjLGrDFTxY",
+      "title": "VIRALES CARLOSMINDCASH",
+      "dur": "1:00",
+      "views": 1398,
+      "note": "Short publicado el 6 dic 2026 — entre los más vistos de los últimos 28 días"
     },
     {
       "id": "3Ly-hh_9KYw",
       "title": "Me compré mi primer Lamborghini en Chile",
       "dur": "4:31",
-      "views": 1300,
-      "note": "#2 más visto — prueba de estatus y activos"
+      "views": 1353,
+      "note": "2.º video largo más visto — prueba de estatus y activos"
+    },
+    {
+      "id": "b7dZXemq_2M",
+      "title": "¿Cómo haces para tener tantas propiedades?",
+      "dur": "0:47",
+      "views": 1258,
+      "note": "Short publicado el 24 dic 2026 — entre los más vistos de los últimos 28 días"
+    },
+    {
+      "id": "afdzYAFruMs",
+      "title": "RESUMEN MASTERMIND",
+      "dur": "0:27",
+      "views": 1225,
+      "note": "Short publicado el 15 dic 2026 — entre los más vistos de los últimos 28 días"
+    },
+    {
+      "id": "GiqKwU99Pds",
+      "title": "Faltan 20 dias para 2027, actúa ahora",
+      "dur": "0:16",
+      "views": 1220,
+      "note": "Short publicado el 16 dic 2026 — entre los más vistos de los últimos 28 días"
     },
     {
       "id": "w12tGdI677M",
       "title": "Mastermind 2026: Tres días que cambian tu mentalidad con el dinero",
       "dur": "30:18",
-      "views": 1000,
+      "views": 1015,
       "note": "Autoridad y comunidad presencial"
     },
     {
@@ -82,14 +117,14 @@
       "id": "VpsZTvTBRSw",
       "title": "Cómo tomar el control total de tus finanzas y dejar de perder dinero",
       "dur": "14:00",
-      "views": 65,
+      "views": 66,
       "note": "Ya editado como YT_R04 ($50M sin excedente)"
     },
     {
       "id": "qUBFC5pPvbs",
       "title": "Cómo saber si tu negocio tiene futuro o estás perdiendo tiempo y dinero",
       "dur": "7:58",
-      "views": 60,
+      "views": 61,
       "note": "Ya editados como YT_R01 y YT_R02 (caso minimarket)"
     }
   ],
@@ -513,9 +548,9 @@
     {
       "date": "29 dic 2026",
       "title": "T06 · No te faltan ventas, te falta ORDEN",
-      "views": 28000,
-      "skip_pct": 26,
-      "avg_sec": 27,
+      "views": 100125,
+      "skip_pct": 34.5,
+      "avg_sec": 18,
       "followers": 0,
       "status": "GANADOR"
     },
@@ -769,25 +804,102 @@
       "cta": "DEUDA",
       "caption": "No todas las deudas te empobrecen. Aprende a usar el dinero del banco a tu favor. Comenta \"DEUDA\" 👇",
       "drive_url": "https://drive.google.com/file/d/1Ww5v6NT3QIZ9JXGwg-eVh-ceBu2dMYRe/view"
+    },
+    {
+      "order": 10,
+      "date": "Fecha por definir",
+      "time": "Borrador",
+      "channel": "YouTube Short",
+      "priority": "BORRADOR",
+      "file": "",
+      "title": "Por qué los empleados ganan poco dinero",
+      "why": "Frase polémica, buena para generar comentarios. Mastermind 2026, minuto 27:50–28:11.",
+      "cta": "Ver video completo",
+      "caption": "¿Estás de acuerdo? Te leo en los comentarios. Mira el video completo del Mastermind 2026 👇",
+      "drive_url": "https://www.youtube.com/watch?v=w12tGdI677M&t=1670s"
+    },
+    {
+      "order": 11,
+      "date": "Fecha por definir",
+      "time": "Borrador",
+      "channel": "YouTube Short",
+      "priority": "BORRADOR",
+      "file": "",
+      "title": "El miedo que no deja crecer tu negocio",
+      "why": "Habla del miedo a enseñarle a alguien y que lo saque del negocio. Mastermind 2026, minuto 16:13–16:40.",
+      "cta": "Ver video completo",
+      "caption": "¿Te da miedo enseñar tu negocio? Mira el video completo del Mastermind 2026 👇",
+      "drive_url": "https://www.youtube.com/watch?v=w12tGdI677M&t=973s"
+    },
+    {
+      "order": 12,
+      "date": "Fecha por definir",
+      "time": "Borrador",
+      "channel": "YouTube Short",
+      "priority": "BORRADOR",
+      "file": "",
+      "title": "El sueldo de un empleado NO es un gasto",
+      "why": "Plantea el sueldo como una inversión. Mastermind 2026, minuto 17:08–17:25.",
+      "cta": "Ver video completo",
+      "caption": "Un sueldo bien puesto es una inversión. Mira el video completo del Mastermind 2026 👇",
+      "drive_url": "https://www.youtube.com/watch?v=w12tGdI677M&t=1028s"
+    },
+    {
+      "order": 13,
+      "date": "Fecha por definir",
+      "time": "Borrador",
+      "channel": "YouTube Short",
+      "priority": "BORRADOR",
+      "file": "",
+      "title": "Júntate con gente que sueñe más grande que tú",
+      "why": "Entorno y mentalidad: soñar con una casita o con una mansión. Mastermind 2026, minuto 7:31–7:51.",
+      "cta": "Ver video completo",
+      "caption": "¿Con quién te estás juntando? Mira el video completo del Mastermind 2026 👇",
+      "drive_url": "https://www.youtube.com/watch?v=w12tGdI677M&t=451s"
+    },
+    {
+      "order": 14,
+      "date": "Fecha por definir",
+      "time": "Borrador",
+      "channel": "YouTube Short",
+      "priority": "BORRADOR",
+      "file": "",
+      "title": "Lo único que necesitas para partir un negocio",
+      "why": "Consejo directo: capital para los sueldos. Mastermind 2026, minuto 8:33–8:51.",
+      "cta": "Ver video completo",
+      "caption": "¿Qué te falta para partir? Mira el video completo del Mastermind 2026 👇",
+      "drive_url": "https://www.youtube.com/watch?v=w12tGdI677M&t=513s"
     }
   ],
   "yt_studio": {
-    "views_28d": 13700,
-    "views_28d_label": "13,7 K",
-    "views_28d_delta": "+12,6 K",
-    "views_48h": 2474,
-    "subscribers": 501,
-    "videos_total": 61
+    "views_28d": 13900,
+    "views_28d_label": "13,9 K",
+    "views_28d_delta": "+12,7 K",
+    "views_48h": 2328,
+    "subscribers": 503,
+    "videos_total": 104
   },
   "daily_history": [
     {
-      "day": "29 dic 2026 (Hoy)",
-      "followers": 210110,
+      "day": "30 dic 2026",
+      "yt_subs": 503,
+      "yt_48h": 2328,
+      "summary": "YouTube llegó a 13,9 K vistas en 28 días y 503 suscriptores. Los Shorts aportan 12,5 K de esas vistas y el 93,6% de su tráfico viene del feed de Shorts.",
+      "actions": [
+        "📱 4 Shorts publicados hoy: \"El dinero no cambia a las personas\" (959 vistas), \"La libertad financiera no está en un empleo 2\" (487), \"Cómo crecen los negocios de verdad\" (340) y \"Si no sabes contabilidad pierdes plata\" (45)",
+        "✂️ 5 Shorts del Mastermind 2026 creados como borrador, sin publicar",
+        "👀 En Shorts, el 42% se queda viendo y el 58% salta el contenido (28 días)",
+        "🎬 Estreno programado para el 31 dic: \"Los 2 Errores Que Te Hacen Perder Millones Al Emprender\""
+      ]
+    },
+    {
+      "day": "29 dic 2026",
+      "followers": 210188,
       "yt_subs": 501,
       "yt_48h": 2474,
-      "summary": "Validación real en Trial Reels: T06 ('No te faltan ventas, te falta ORDEN') explotó a 28.000 vistas al tiro, mientras clips reciclados de pizarra/autos quedaron en 169–1.522. Se corrigieron YT_R01–YT_R04 con letras blancas limpias sin tapar rostro y se activó el Panel 24/7.",
+      "summary": "HITO 100K+ en Trial Reels: T06 ('No te faltan ventas, te falta ORDEN') rompió las 100.125 vistas en el mismo día (+152 seguidores, 490 guardados, 260 compartidos, 3.045 likes, 96,9% español). Cuenta subió a 210.188 (+78 netos hoy). Listos 6 Reels de la Junta + 5 Fórmulas Tanda 3 + 15 Virales IG para YT Shorts.",
       "actions": [
-        "🚀 Trial ganador: T06 ('No te faltan ventas, te falta ORDEN') alcanzó 28.000 vistas",
+        "🔥 HITO 100K: T06 ('No te faltan ventas, te falta ORDEN') llegó a 100.125 vistas (+152 seguidores, 490 guardados, 260 compartidos)",
         "🎥 Subidos 4 Reels nuevos de YouTube (YT_R01–YT_R04) corregidos a Drive",
         "📊 Auditoría de 6 meses (171 Reels) + 388 seguidos + YouTube Studio (13,7K en 28d)"
       ]
@@ -1013,9 +1125,9 @@
     {
       "code": "TRIAL_T06",
       "date": "29 dic 2026",
-      "views": 28000,
+      "views": 100125,
       "type": "Trial",
-      "topic": "No te faltan ventas, te falta ORDEN (T06)",
+      "topic": "No te faltan ventas, te falta ORDEN (T06 · +152 seg · 490 guardados · 3.045 likes)",
       "verdict": "GANADOR",
       "url": "https://drive.google.com/file/d/1PT1uPIHhAlx4YBHSAGdwc2k-tCpyUo6_/view"
     },

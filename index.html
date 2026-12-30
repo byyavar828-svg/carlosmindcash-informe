@@ -750,7 +750,7 @@
       }
 
       function renderSchedule(list) {
-        document.getElementById('cntSubir').textContent = (list || []).length + ' videos listos en Drive';
+        document.getElementById('cntSubir').textContent = (list || []).length + ' videos en calendario';
         document.getElementById('scheduleGrid').innerHTML = (list || []).map(v => `
           <div class="item-card" style="${v.priority==='HOY' ? 'border-color:rgba(212,175,55,0.45);' : ''}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -764,7 +764,7 @@
               ${v.caption}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-              <a class="btn btn-gold" href="${v.drive_url}" target="_blank">Abrir video en Drive</a>
+              <a class="btn btn-gold" href="${v.drive_url}" target="_blank">${v.drive_url.includes('youtube.com') ? 'Ver tramo en YouTube' : 'Abrir video en Drive'}</a>
               <button class="btn" type="button" onclick='copyCaption(this, ${JSON.stringify(v.caption)})'>Copiar caption</button>
             </div>
           </div>
@@ -856,7 +856,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
               <div class="step-title" style="margin:0;">${h.day}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <span class="badge">IG: ${fmt(h.followers)}</span>
+                ${h.followers ? `<span class="badge">IG: ${fmt(h.followers)}</span>` : ''}
                 <span class="badge gold">YT: ${fmt(h.yt_subs)} subs · ${fmt(h.yt_48h)} (48h)</span>
               </div>
             </div>
