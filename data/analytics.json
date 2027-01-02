@@ -1,5 +1,5 @@
 {
-  "updated_at": "30-12-2026, 17:54:03 CLST",
+  "updated_at": "01-01-2027, 21:53:23 CLST",
   "account": {
     "handle": "@carlosmindcash",
     "youtube": "@carlosmindcash_ (104 videos)",
@@ -548,8 +548,8 @@
     {
       "date": "29 dic 2026",
       "title": "T06 · No te faltan ventas, te falta ORDEN",
-      "views": 100125,
-      "skip_pct": 34.5,
+      "views": 155480,
+      "skip_pct": 35.2,
       "avg_sec": 18,
       "followers": 0,
       "status": "GANADOR"
@@ -897,9 +897,9 @@
       "followers": 210188,
       "yt_subs": 501,
       "yt_48h": 2474,
-      "summary": "HITO 100K+ en Trial Reels: T06 ('No te faltan ventas, te falta ORDEN') rompió las 100.125 vistas en el mismo día (+152 seguidores, 490 guardados, 260 compartidos, 3.045 likes, 96,9% español). Cuenta subió a 210.188 (+78 netos hoy). Listos 6 Reels de la Junta + 5 Fórmulas Tanda 3 + 15 Virales IG para YT Shorts.",
+      "summary": "HITO 155K+ en Trial Reels: T06 ('No te faltan ventas, te falta ORDEN') llegó a 155.480 vistas (+219 seguidores, 785 guardados, 452 compartidos, 5,1K likes, 35,2% omisiones verde). Cuenta en 210.188 (+78 netos). Panel local 24/7 con watchdog activo.",
       "actions": [
-        "🔥 HITO 100K: T06 ('No te faltan ventas, te falta ORDEN') llegó a 100.125 vistas (+152 seguidores, 490 guardados, 260 compartidos)",
+        "🔥 HITO 155K: T06 ('No te faltan ventas, te falta ORDEN') llegó a 155.480 vistas (+219 seguidores, 785 guardados, 452 compartidos)",
         "🎥 Subidos 4 Reels nuevos de YouTube (YT_R01–YT_R04) corregidos a Drive",
         "📊 Auditoría de 6 meses (171 Reels) + 388 seguidos + YouTube Studio (13,7K en 28d)"
       ]
@@ -1125,9 +1125,9 @@
     {
       "code": "TRIAL_T06",
       "date": "29 dic 2026",
-      "views": 100125,
+      "views": 155480,
       "type": "Trial",
-      "topic": "No te faltan ventas, te falta ORDEN (T06 · +152 seg · 490 guardados · 3.045 likes)",
+      "topic": "No te faltan ventas, te falta ORDEN (T06 · +219 seg · 785 guardados · 5,1K likes)",
       "verdict": "GANADOR",
       "url": "https://drive.google.com/file/d/1PT1uPIHhAlx4YBHSAGdwc2k-tCpyUo6_/view"
     },
@@ -1387,29 +1387,29 @@
       {
         "name": "P01_Lambo_A_10_Casas_OPR.mp4",
         "folder": "03_replicas_perfil",
-        "sizeMB": 19.6,
-        "mtime": "2026-12-29T07:15:13.886Z",
+        "sizeMB": 25.4,
+        "mtime": "2027-01-01T20:07:43.091Z",
         "url": ""
       },
       {
         "name": "P02_Tour_Cabanas_Hook_Porsche_Skins.mp4",
         "folder": "03_replicas_perfil",
-        "sizeMB": 48.7,
-        "mtime": "2026-12-29T07:15:24.094Z",
+        "sizeMB": 48.6,
+        "mtime": "2027-01-01T20:28:03.737Z",
         "url": ""
       },
       {
         "name": "P03_El_Truco_30_Dias_SplitInvertido.mp4",
         "folder": "03_replicas_perfil",
-        "sizeMB": 34.5,
-        "mtime": "2026-12-29T08:24:10.973Z",
+        "sizeMB": 37.4,
+        "mtime": "2027-01-01T20:08:23.190Z",
         "url": ""
       },
       {
         "name": "P04_Deuda_Buena_Ferrari_Y_Cabanas_OPR.mp4",
         "folder": "03_replicas_perfil",
-        "sizeMB": 23.5,
-        "mtime": "2026-12-29T07:15:43.044Z",
+        "sizeMB": 28.6,
+        "mtime": "2027-01-01T20:08:36.376Z",
         "url": ""
       }
     ],
@@ -1417,43 +1417,43 @@
       {
         "name": "T01_Prueba_Lambo_Cashflow_50kDia_V2.mp4",
         "folder": "04_replicas_prueba",
-        "sizeMB": 29.2,
-        "mtime": "2026-12-29T08:32:04.987Z",
+        "sizeMB": 37.6,
+        "mtime": "2027-01-01T20:08:56.286Z",
         "url": ""
       },
       {
         "name": "T02_Prueba_MicroClip_3Bancos_35s.mp4",
         "folder": "04_replicas_prueba",
-        "sizeMB": 11,
-        "mtime": "2026-12-29T02:54:34.552Z",
+        "sizeMB": 11.6,
+        "mtime": "2027-01-01T20:09:04.081Z",
         "url": ""
       },
       {
         "name": "T03_Prueba_Porsche_Universidad_RemixPhonk.mp4",
         "folder": "04_replicas_prueba",
         "sizeMB": 21.2,
-        "mtime": "2026-12-29T02:54:45.065Z",
+        "mtime": "2027-01-01T20:09:13.828Z",
         "url": ""
       },
       {
         "name": "T04_Prueba_10Casas_1MillonUSD_Rapido.mp4",
         "folder": "04_replicas_prueba",
-        "sizeMB": 10.9,
-        "mtime": "2026-12-29T05:36:18.134Z",
+        "sizeMB": 11.6,
+        "mtime": "2027-01-01T20:09:23.803Z",
         "url": ""
       },
       {
         "name": "T05_Prueba_Cuota250k_Arriendo300k_Matematica.mp4",
         "folder": "04_replicas_prueba",
-        "sizeMB": 16.9,
-        "mtime": "2026-12-29T02:55:08.036Z",
+        "sizeMB": 17.9,
+        "mtime": "2027-01-01T20:09:36.224Z",
         "url": ""
       },
       {
         "name": "T06_Prueba_Por_Que_Quiebran_Negocios_V2.mp4",
         "folder": "04_replicas_prueba",
-        "sizeMB": 12.3,
-        "mtime": "2026-12-29T02:55:17.433Z",
+        "sizeMB": 13.3,
+        "mtime": "2027-01-01T20:09:45.948Z",
         "url": ""
       }
     ],
@@ -1484,6 +1484,358 @@
         "folder": "05_youtube_reels",
         "sizeMB": 24.9,
         "mtime": "2026-12-29T16:57:36.938Z",
+        "url": ""
+      }
+    ],
+    "tanda2": [
+      {
+        "name": "R01_Contabilidad_Pierdes_Plata.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 14.8,
+        "mtime": "2026-12-29T18:50:05.092Z",
+        "url": ""
+      },
+      {
+        "name": "R02_Autos_Convertidos_En_Negocio.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 29.5,
+        "mtime": "2026-12-29T18:50:12.375Z",
+        "url": ""
+      },
+      {
+        "name": "R03_Persona_Triste_En_Un_Ferrari.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 14.2,
+        "mtime": "2026-12-29T18:50:17.514Z",
+        "url": ""
+      },
+      {
+        "name": "R04_Mas_Facil_No_Tener_Dinero.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 22.3,
+        "mtime": "2026-12-29T18:50:24.575Z",
+        "url": ""
+      },
+      {
+        "name": "R05_No_Es_El_Ferrari_Eres_Tu.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 9.8,
+        "mtime": "2026-12-29T18:50:29.363Z",
+        "url": ""
+      },
+      {
+        "name": "R06_Cual_De_Estos_Te_Llevas.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 9.9,
+        "mtime": "2026-12-29T18:50:32.780Z",
+        "url": ""
+      },
+      {
+        "name": "R07_Pagarte_3_Millones_Te_Cierra_El_Banco.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 22,
+        "mtime": "2026-12-29T18:50:39.196Z",
+        "url": ""
+      },
+      {
+        "name": "R08_Deuda_Que_Se_Paga_Sola.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 25.8,
+        "mtime": "2026-12-29T18:50:46.669Z",
+        "url": ""
+      },
+      {
+        "name": "R09_Nunca_Te_Pagues_Sueldo_Al_Tiro.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 4.2,
+        "mtime": "2026-12-29T18:50:50.428Z",
+        "url": ""
+      },
+      {
+        "name": "R10_Dueno_De_Verdad_No_Atiende_Su_Negocio.mp4",
+        "folder": "08_tanda2_listos",
+        "sizeMB": 12.7,
+        "mtime": "2026-12-29T18:50:57.586Z",
+        "url": ""
+      }
+    ],
+    "hooks": [
+      {
+        "name": "H01_Ferrari_Hook_Mejorado.mp4",
+        "folder": "09_mejora_hooks",
+        "sizeMB": 11.1,
+        "mtime": "2026-12-29T20:40:17.470Z",
+        "url": ""
+      },
+      {
+        "name": "H02_Si_No_Sirve_Que_Circule_Hook_Mejorado.mp4",
+        "folder": "09_mejora_hooks",
+        "sizeMB": 7.9,
+        "mtime": "2026-12-29T20:40:20.688Z",
+        "url": ""
+      }
+    ],
+    "dji": [
+      {
+        "name": "DJI_R01_POV_Ferrari_No_Te_Pagues_Sueldo.mp4",
+        "folder": "10_dji_reels/listos",
+        "sizeMB": 22.2,
+        "mtime": "2026-12-29T21:01:47.111Z",
+        "url": ""
+      },
+      {
+        "name": "DJI_R02_BMW_i8_Dueno_No_Atiende_Negocio.mp4",
+        "folder": "10_dji_reels/listos",
+        "sizeMB": 38.9,
+        "mtime": "2026-12-29T21:01:59.473Z",
+        "url": ""
+      },
+      {
+        "name": "DJI_R03_Superautos_Primero_Activos.mp4",
+        "folder": "10_dji_reels/listos",
+        "sizeMB": 43.3,
+        "mtime": "2026-12-29T21:02:12.559Z",
+        "url": ""
+      },
+      {
+        "name": "DJI_R04_Ferrari_50M_Sin_Excedente_Kinginz.mp4",
+        "folder": "10_dji_reels/listos",
+        "sizeMB": 52.2,
+        "mtime": "2026-12-29T21:02:29.211Z",
+        "url": ""
+      },
+      {
+        "name": "DJI_R05_Lifestyle_Superautos_Chile_OPR_18s.mp4",
+        "folder": "10_dji_reels/listos",
+        "sizeMB": 18.5,
+        "mtime": "2026-12-29T21:02:36.107Z",
+        "url": ""
+      }
+    ],
+    "virales_ig": [
+      {
+        "name": "04_713K_De-f557p2fk_1_Auto_Por_10_Hectareas.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 4.2,
+        "mtime": "2026-12-29T21:36:01.541Z",
+        "url": ""
+      },
+      {
+        "name": "05_592K_Da_95hRg4GL_Nino_Emprendedor_11_Anos.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 4.3,
+        "mtime": "2026-12-29T21:36:05.399Z",
+        "url": ""
+      },
+      {
+        "name": "06_357K_DaExQvXMEMx_Porsche_Trueque_Chiloe.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 3.9,
+        "mtime": "2026-12-29T21:36:09.225Z",
+        "url": ""
+      },
+      {
+        "name": "07_339K_DfLTcs5pftC_Viral_Alto_Alcance.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 2.5,
+        "mtime": "2026-12-29T21:36:13.095Z",
+        "url": ""
+      },
+      {
+        "name": "08_213K_Da6kESXJuKe_Viral_Julio.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 6.4,
+        "mtime": "2026-12-29T21:36:17.402Z",
+        "url": ""
+      },
+      {
+        "name": "09_175K_DbMUS3epfyE_Lambo_Mayor_Activo.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 3.3,
+        "mtime": "2026-12-29T21:36:22.696Z",
+        "url": ""
+      },
+      {
+        "name": "10_145K_Dcw0XbTpUh5_Eramos_Pobres_No_Pobrecitos.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 4.2,
+        "mtime": "2026-12-29T21:36:26.660Z",
+        "url": ""
+      },
+      {
+        "name": "11_137K_DfBAP4FJQKT_Lambo_Trabaje_Para_Mi.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 6.6,
+        "mtime": "2026-12-29T21:36:31.140Z",
+        "url": ""
+      },
+      {
+        "name": "12_120K_Dat2tC6shfd_Ricos_Dinero_Con_Deuda.mp4",
+        "folder": "11_virales_ig_yt",
+        "sizeMB": 9,
+        "mtime": "2026-12-29T21:36:35.128Z",
+        "url": ""
+      }
+    ],
+    "junta": [
+      {
+        "name": "JUNTA_01_Este_Ferrari_No_Es_Material.mp4",
+        "folder": "12_junta_frases/listos",
+        "sizeMB": 38.9,
+        "mtime": "2026-12-29T22:46:58.161Z",
+        "url": ""
+      },
+      {
+        "name": "JUNTA_02_Persona_Triste_En_Un_Ferrari.mp4",
+        "folder": "12_junta_frases/listos",
+        "sizeMB": 47.3,
+        "mtime": "2026-12-29T22:44:43.015Z",
+        "url": ""
+      },
+      {
+        "name": "JUNTA_03_Mas_Facil_No_Tener_Dinero.mp4",
+        "folder": "12_junta_frases/listos",
+        "sizeMB": 45,
+        "mtime": "2026-12-29T22:45:02.200Z",
+        "url": ""
+      },
+      {
+        "name": "JUNTA_04_Ferrari_Guardado_Ponlo_A_Facturar.mp4",
+        "folder": "12_junta_frases/listos",
+        "sizeMB": 26,
+        "mtime": "2026-12-29T22:45:18.576Z",
+        "url": ""
+      },
+      {
+        "name": "JUNTA_05_Incentivo_Empresarial_Vuelta_Ferrari.mp4",
+        "folder": "12_junta_frases/listos",
+        "sizeMB": 22.8,
+        "mtime": "2026-12-29T22:45:36.230Z",
+        "url": ""
+      },
+      {
+        "name": "JUNTA_06_A_Los_15_Pedi_Un_Ferrari_A_Mi_Papa.mp4",
+        "folder": "12_junta_frases/listos",
+        "sizeMB": 25.5,
+        "mtime": "2026-12-29T22:45:59.139Z",
+        "url": ""
+      }
+    ],
+    "tanda3": [
+      {
+        "name": "F01_Error_Gestionar_Todo_Tu_Solo.mp4",
+        "folder": "13_tanda3_formulas/listos",
+        "sizeMB": 3,
+        "mtime": "2026-12-29T23:18:22.846Z",
+        "url": ""
+      },
+      {
+        "name": "F02_Te_Cuadra_La_Caja_Y_El_Inventario.mp4",
+        "folder": "13_tanda3_formulas/listos",
+        "sizeMB": 3.2,
+        "mtime": "2026-12-29T23:16:44.516Z",
+        "url": ""
+      },
+      {
+        "name": "F03_Split_Elimina_Seguros_Creditos_Banco.mp4",
+        "folder": "13_tanda3_formulas/listos",
+        "sizeMB": 16.1,
+        "mtime": "2026-12-29T23:18:27.886Z",
+        "url": ""
+      },
+      {
+        "name": "F04_Asi_Se_Crean_Los_Millonarios_Deuda.mp4",
+        "folder": "13_tanda3_formulas/listos",
+        "sizeMB": 15.9,
+        "mtime": "2026-12-29T23:18:33.105Z",
+        "url": ""
+      },
+      {
+        "name": "F05_Como_Saque_15_Millones_Del_Banco.mp4",
+        "folder": "13_tanda3_formulas/listos",
+        "sizeMB": 8.8,
+        "mtime": "2026-12-29T23:17:23.576Z",
+        "url": ""
+      }
+    ],
+    "testimonios": [
+      {
+        "name": "TEST_01_Jose_y_Cristi_Mezclaban_Cuentas_3M_IVA.mp4",
+        "folder": "14_testimonios_mastermind/listos",
+        "sizeMB": 18.7,
+        "mtime": "2026-12-31T03:44:56.061Z",
+        "url": ""
+      },
+      {
+        "name": "TEST_02_Wilson_De_2500USD_En_Rojo_A_Azul.mp4",
+        "folder": "14_testimonios_mastermind/listos",
+        "sizeMB": 25.5,
+        "mtime": "2026-12-31T03:45:08.277Z",
+        "url": ""
+      },
+      {
+        "name": "TEST_03_Benjamin_Mas_Con_1_Negocio_Que_Con_2.mp4",
+        "folder": "14_testimonios_mastermind/listos",
+        "sizeMB": 21.6,
+        "mtime": "2026-12-31T03:45:18.725Z",
+        "url": ""
+      },
+      {
+        "name": "TEST_04_Daniel_Primer_Local_Comercial_Regularizado.mp4",
+        "folder": "14_testimonios_mastermind/listos",
+        "sizeMB": 28.7,
+        "mtime": "2026-12-31T03:45:31.159Z",
+        "url": ""
+      },
+      {
+        "name": "TEST_05_Ignacia_23_Anos_2_Negocios_En_3_Meses.mp4",
+        "folder": "14_testimonios_mastermind/listos",
+        "sizeMB": 88.4,
+        "mtime": "2026-12-31T03:45:44.421Z",
+        "url": ""
+      }
+    ],
+    "top6": [
+      {
+        "name": "TOP01_Quiebra_Por_Rasgunar_La_Caja_25s.mp4",
+        "folder": "15_top6_escalado/listos",
+        "sizeMB": 7.2,
+        "mtime": "2026-12-31T21:29:03.770Z",
+        "url": ""
+      },
+      {
+        "name": "TOP02_Regla_30_Dias_Multiples_Bancos_32s.mp4",
+        "folder": "15_top6_escalado/listos",
+        "sizeMB": 19.4,
+        "mtime": "2026-12-31T21:29:24.757Z",
+        "url": ""
+      },
+      {
+        "name": "TOP03_Seguro_Cubre_3_Primeras_Cuotas_32s.mp4",
+        "folder": "15_top6_escalado/listos",
+        "sizeMB": 19.3,
+        "mtime": "2026-12-31T21:29:43.109Z",
+        "url": ""
+      },
+      {
+        "name": "TOP04_Pagarte_3_Millones_Te_Cierra_El_Banco_31s.mp4",
+        "folder": "15_top6_escalado/listos",
+        "sizeMB": 20.1,
+        "mtime": "2026-12-31T21:30:01.770Z",
+        "url": ""
+      },
+      {
+        "name": "TOP05_300_Mil_Libres_Para_Matar_La_Deuda_32s.mp4",
+        "folder": "15_top6_escalado/listos",
+        "sizeMB": 10.1,
+        "mtime": "2026-12-31T21:30:23.223Z",
+        "url": ""
+      },
+      {
+        "name": "TOP06_Socio_Me_Caga_Trampa_Autoempleado_30s.mp4",
+        "folder": "15_top6_escalado/listos",
+        "sizeMB": 18.6,
+        "mtime": "2026-12-31T21:30:42.005Z",
         "url": ""
       }
     ]
