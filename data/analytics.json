@@ -1,37 +1,37 @@
 {
-  "updated_at": "01-01-2027, 21:53:23 CLST",
+  "updated_at": "02-01-2027, 14:53:24 CLST",
   "account": {
     "handle": "@carlosmindcash",
     "youtube": "@carlosmindcash_ (104 videos)",
     "name": "Carlos Sánchez | Finanzas y Negocios",
-    "followers": 210188,
-    "following": 388,
-    "posts": 67,
+    "followers": 209989,
+    "following": 387,
+    "posts": 71,
     "offer": "Mentoría de 3 meses — $497.000 CLP (Zoom semanal, asesorías 1:1, comunidad Skool y juntas presenciales)",
     "drive_folder": "https://drive.google.com/drive/folders/13rQ47ErSAbGSDr9Zz-o2awhpdg7rlEKw"
   },
   "insights_90d": {
-    "views": 7696416,
-    "views_ig": 6681704,
-    "views_fb": 1014712,
-    "views_followers_pct": 45.6,
-    "views_non_followers_pct": 54.4,
-    "viewers": 1764355,
-    "interactions": 332149,
-    "interactions_non_followers_pct": 72,
-    "accounts_engaged": 209006,
-    "profile_visits": 37022,
+    "views": 7411003,
+    "views_ig": 6795635,
+    "views_fb": 615368,
+    "views_followers_pct": 45.5,
+    "views_non_followers_pct": 54.5,
+    "viewers": 1782435,
+    "interactions": 328250,
+    "interactions_non_followers_pct": 72.1,
+    "accounts_engaged": 209612,
+    "profile_visits": 36497,
     "external_link_taps": 149,
-    "reels_views_pct": 69.8,
-    "reels_interactions_pct": 86.5
+    "reels_views_pct": 69.6,
+    "reels_interactions_pct": 86.7
   },
   "insights_30d": {
-    "views": 2261595,
-    "views_non_followers_pct": 59.6,
-    "viewers": 882885,
-    "interactions": 142047,
-    "interactions_non_followers_pct": 78.7,
-    "profile_visits": 11923,
+    "views": 2533484,
+    "views_non_followers_pct": 59.9,
+    "viewers": 948946,
+    "interactions": 152899,
+    "interactions_non_followers_pct": 78.8,
+    "profile_visits": 12105,
     "auto_translations_pct": 19.9,
     "peak_hours_cl": "21:00 a 00:00 CLST (publicar entre 19:30 y 20:45)"
   },
@@ -147,7 +147,7 @@
     },
     {
       "code": "TRIAL_15DIC",
-      "views": 722228,
+      "views": 738000,
       "date": "15 dic 2026",
       "topic": "Trial Reel: Lamborghini azul + cabañas ($50.000/día = $1M libre)",
       "why": "99,9% no seguidores, 21,6% omisiones y +1.371 seguidores nuevos",
@@ -548,11 +548,11 @@
     {
       "date": "29 dic 2026",
       "title": "T06 · No te faltan ventas, te falta ORDEN",
-      "views": 155480,
+      "views": 173000,
       "skip_pct": 35.2,
       "avg_sec": 18,
       "followers": 0,
-      "status": "GANADOR"
+      "status": "GANADOR (LIBERADO AL PERFIL)"
     },
     {
       "date": "29 dic 2026",
@@ -881,6 +881,18 @@
   },
   "daily_history": [
     {
+      "day": "02 ene 2027",
+      "yt_subs": 503,
+      "yt_48h": 2328,
+      "summary": "Salto fuerte en 30 días: 2.533.484 vistas (+271.889 vs 29 dic), 948.946 espectadores y 152.899 interacciones (94,7% desde Reels). \"Te falta ORDEN\" ya liberado en el perfil llegó a 173.000 vistas y Lambo+Cabañas subió a 738.000.",
+      "actions": [
+        "🔥 \"No te faltan ventas, te falta ORDEN\" (DhhYMDsMleV) llegó a 173.000 vistas en el perfil principal",
+        "📈 Alcance 30d saltó a 2.533.484 vistas (+271,9K) con 59,9% de público nuevo",
+        "🚀 6 Reels nuevos activos entre 6,7K y 15,2K (71 publicaciones totales)",
+        "💎 Panel Ejecutivo rediseñado con logo oficial dorado de CARLOSMINDCASH"
+      ]
+    },
+    {
       "day": "30 dic 2026",
       "yt_subs": 503,
       "yt_48h": 2328,
@@ -951,6 +963,87 @@
     }
   ],
   "all_reels_exact": [
+    {
+      "code": "DhjLIorPrFF",
+      "date": "29 dic 2026",
+      "views": 5341,
+      "type": "Reel",
+      "topic": "Reel reciente (DhjLIorPrFF)",
+      "verdict": "BAJO",
+      "url": "https://www.instagram.com/carlosmindcash/reel/DhjLIorPrFF/"
+    },
+    {
+      "code": "Dhq-re3sXNh",
+      "date": "02 ene 2027",
+      "views": 6764,
+      "type": "Reel",
+      "topic": "Reel recién subido hoy (Dhq-re3sXNh)",
+      "verdict": "EN PRUEBA",
+      "url": "https://www.instagram.com/carlosmindcash/reel/Dhq-re3sXNh/"
+    },
+    {
+      "code": "Dhlvz1xycXG",
+      "date": "30 dic 2026",
+      "views": 8754,
+      "type": "Reel",
+      "topic": "Reel reciente (Dhlvz1xycXG)",
+      "verdict": "BAJO",
+      "url": "https://www.instagram.com/carlosmindcash/reel/Dhlvz1xycXG/"
+    },
+    {
+      "code": "Dhqa0ojs1j_",
+      "date": "02 ene 2027",
+      "views": 11100,
+      "type": "Reel",
+      "topic": "Reel 2 de enero (Dhqa0ojs1j_)",
+      "verdict": "MEDIO",
+      "url": "https://www.instagram.com/carlosmindcash/reel/Dhqa0ojs1j_/"
+    },
+    {
+      "code": "DhoCsP-PvDv",
+      "date": "01 ene 2027",
+      "views": 12000,
+      "type": "Reel",
+      "topic": "Reel Año Nuevo (DhoCsP-PvDv)",
+      "verdict": "MEDIO",
+      "url": "https://www.instagram.com/carlosmindcash/reel/DhoCsP-PvDv/"
+    },
+    {
+      "code": "DhoiHW3MwnT",
+      "date": "01 ene 2027",
+      "views": 14500,
+      "type": "Reel",
+      "topic": "Reel lanzamiento 1 enero (DhoiHW3MwnT)",
+      "verdict": "MEDIO",
+      "url": "https://www.instagram.com/carlosmindcash/reel/DhoiHW3MwnT/"
+    },
+    {
+      "code": "DhmV36VgrKK",
+      "date": "31 dic 2026",
+      "views": 15200,
+      "type": "Reel",
+      "topic": "Reel nuevo fin de año (DhmV36VgrKK)",
+      "verdict": "MEDIO",
+      "url": "https://www.instagram.com/carlosmindcash/reel/DhmV36VgrKK/"
+    },
+    {
+      "code": "Dg-Zf6gB02G",
+      "date": "15 dic 2026",
+      "views": 738000,
+      "type": "Reel",
+      "topic": "Lamborghini azul + cabañas ($50.000/día = $1M libre)",
+      "verdict": "GANADOR",
+      "url": "https://www.instagram.com/carlosmindcash/reel/Dg-Zf6gB02G/"
+    },
+    {
+      "code": "DhhYMDsMleV",
+      "date": "31 dic 2026",
+      "views": 173000,
+      "type": "Reel",
+      "topic": "No te faltan ventas, te falta ORDEN (liberado al perfil)",
+      "verdict": "GANADOR",
+      "url": "https://www.instagram.com/carlosmindcash/reel/DhhYMDsMleV/"
+    },
     {
       "code": "DdzxxlVpto8",
       "date": "27 sep 2026",
@@ -1123,15 +1216,6 @@
       "url": "https://www.instagram.com/carlosmindcash/reel/DhWNUJuyffh/"
     },
     {
-      "code": "TRIAL_T06",
-      "date": "29 dic 2026",
-      "views": 155480,
-      "type": "Trial",
-      "topic": "No te faltan ventas, te falta ORDEN (T06 · +219 seg · 785 guardados · 5,1K likes)",
-      "verdict": "GANADOR",
-      "url": "https://drive.google.com/file/d/1PT1uPIHhAlx4YBHSAGdwc2k-tCpyUo6_/view"
-    },
-    {
       "code": "DhVvFpoMa0z",
       "date": "dic 2026",
       "views": 19900,
@@ -1206,7 +1290,7 @@
     {
       "code": "DhZB8IpIQaL",
       "date": "dic 2026",
-      "views": 10900,
+      "views": 11900,
       "type": "Perfil",
       "topic": "Aprende a delegar (no hacer todo tú mismo)",
       "verdict": "MEDIO",
@@ -1332,7 +1416,7 @@
     {
       "code": "Dhbd4RaSU4t",
       "date": "26 dic 2026",
-      "views": 5999,
+      "views": 6730,
       "type": "Perfil",
       "topic": "Colaboración @mindcashcarlos sin gancho fuerte",
       "verdict": "BAJO",
@@ -1341,7 +1425,7 @@
     {
       "code": "Dhf5ubev-0q",
       "date": "28 dic 2026",
-      "views": 4350,
+      "views": 5693,
       "type": "Perfil",
       "topic": "No existen malos emprendedores...",
       "verdict": "BAJO",
