@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" data-mode="cloud">
 <head>
     <meta name="robots" content="noindex, nofollow" />
@@ -7,1495 +7,1001 @@
     <meta http-equiv="Expires" content="0" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARLOSMINDCASH — Panel Institucional de Rendimiento</title>
+  <title>CARLOSMINDCASH STUDIO · Analytics Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg: #0b0e14;
-      --sidebar: #0f131b;
+      --side: #0f131b;
       --card: #121722;
-      --card-2: #161c29;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f1f5f9;
-      --muted: #8b95a7;
-      --dim: #5d677a;
-      --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --card2: #161c29;
+      --line: rgba(255, 255, 255, 0.08);
+      --line2: rgba(255, 255, 255, 0.13);
+      --txt: #eef2f6;
+      --muted: #8b95a5;
+      --dim: #626c7c;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
       --blue: #60a5fa;
-      --blue-bg: rgba(96, 165, 250, 0.12);
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --violet: #818cf8;
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-soft: rgba(245, 158, 11, 0.14);
       --red: #f43f5e;
-      --red-bg: rgba(244, 63, 94, 0.12);
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --gold: #d4af37;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13.5px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+    html, body { background: var(--bg); color: var(--txt); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.45; min-height: 100vh; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    .grotesk { font-family: 'Space Grotesk', sans-serif; }
-    .num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .sg { font-family: 'Space Grotesk', sans-serif; }
 
     /* Shell */
-    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+    .shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; }
     .sidebar {
-      width: 248px;
-      flex: 0 0 248px;
-      background: var(--sidebar);
-      border-right: 1px solid var(--border);
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      display: flex;
-      flex-direction: column;
-      z-index: 40;
+      background: var(--side); border-right: 1px solid var(--line);
+      padding: 18px 14px; display: flex; flex-direction: column; gap: 18px;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
-    .brand {
-      padding: 20px 18px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .brand-mark {
-      width: 34px; height: 34px;
-      border-radius: 8px;
-      background: var(--card-2);
-      border: 1px solid var(--border-strong);
+    .s-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; border-bottom: 1px solid var(--line); }
+    .s-brand-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #161c29; border: 1.5px solid var(--gold);
       display: grid; place-items: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 13px;
-      color: var(--emerald);
-      letter-spacing: 0.04em;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: var(--gold);
+      flex: 0 0 34px;
     }
-    .brand-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-
-    .nav-group { padding: 14px 10px; flex: 1; overflow-y: auto; }
-    .nav-label {
-      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--dim);
-      padding: 6px 10px 8px;
-    }
+    .s-brand-title { font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; }
+    .s-brand-sub { font-size: 11px; color: var(--muted); }
+    .nav { display: flex; flex-direction: column; gap: 3px; }
     .nav-btn {
-      width: 100%;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      margin-bottom: 3px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 13px; font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: all .15s ease;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.03); color: var(--text); }
-    .nav-btn.active {
-      background: var(--card-2);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-    .nav-btn .dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--dim);
-    }
-    .nav-btn.active .dot { background: var(--emerald); }
-    .nav-left { display: flex; align-items: center; gap: 10px; }
-    .nav-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; color: var(--dim);
-    }
+    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--txt); }
+    .nav-btn.active { background: var(--blue-soft); border-color: rgba(96,165,250,0.28); color: #dbeafe; font-weight: 600; }
+    .nav-ico { width: 18px; text-align: center; font-size: 13px; opacity: 0.9; }
+    .side-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; color: var(--dim); }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; box-shadow: 0 0 8px var(--green); }
 
-    .sidebar-footer {
-      padding: 14px;
-      border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .status-line {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 11px; color: var(--muted);
-    }
-    .live-dot {
-      display: inline-block; width: 7px; height: 7px;
-      border-radius: 50%; background: var(--emerald); margin-right: 6px;
-    }
+    /* Main */
+    .main { padding: 20px 24px 48px; max-width: 1420px; width: 100%; margin: 0 auto; min-width: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tb-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .tb-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tb-actions { display: flex; align-items: center; gap: 8px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 12px; border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--card-2); color: var(--text);
-      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none;
-      transition: border-color 0.15s, background 0.15s;
+      background: var(--card2); border: 1px solid var(--line2); color: var(--txt);
+      padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all .15s ease; white-space: nowrap; text-decoration: none;
     }
-    .btn:hover { border-color: rgba(255,255,255,0.25); background: #1c2434; }
-    .btn-emerald { background: var(--emerald-bg); border-color: rgba(16,185,129,0.35); color: var(--emerald); }
-    .btn-emerald:hover { background: rgba(16,185,129,0.2); }
+    .btn:hover { border-color: rgba(255,255,255,0.28); }
+    .btn-primary { background: var(--blue-soft); border-color: rgba(96,165,250,0.4); color: #bfdbfe; }
 
-    /* Mobile top bar */
-    .mobile-bar {
-      display: none;
-      position: sticky; top: 0; z-index: 50;
-      background: var(--sidebar);
-      border-bottom: 1px solid var(--border);
-    }
-    .mobile-top {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px 8px;
-    }
-    .mobile-tabs {
-      display: flex; gap: 6px;
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      padding: 0 14px 10px;
-      scrollbar-width: none;
-    }
-    .mobile-tabs::-webkit-scrollbar { display: none; }
-    .m-tab {
-      flex: 0 0 auto;
-      padding: 6px 12px; border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--card); color: var(--muted);
-      font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
-    }
-    .m-tab.active {
-      background: var(--card-2); color: var(--text);
-      border-color: var(--emerald);
-    }
+    /* Mobile tabs (hidden on desktop) */
+    .mobile-nav { display: none; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+    .mobile-nav::-webkit-scrollbar { display: none; }
 
-    /* Main content */
-    .main {
-      margin-left: 248px;
-      flex: 1;
-      min-width: 0;
-      padding: 20px 24px 48px;
-      max-width: 1580px;
-    }
-    .topbar {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .page-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
-    }
-    .page-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    /* Views */
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; }
 
-    /* Cards & Grids */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .card-hd {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em;
-      color: var(--text);
-    }
-    .card-sub { font-size: 11.5px; color: var(--muted); }
-
-    /* 8-KPI Institutional Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    /* Compact KPI strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
     .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 12px;
-      display: flex; flex-direction: column; gap: 4px;
-      min-width: 0;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px 13px; min-width: 0;
     }
-    .kpi-lbl {
-      font-size: 10.5px; font-weight: 600; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.05em;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .kpi-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 17px; font-weight: 700; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .kpi-sub { font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .c-emerald { color: var(--emerald); }
+    .kpi-l { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-v { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-s { font-size: 10.5px; color: var(--dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-green { color: var(--green); }
     .c-blue { color: var(--blue); }
     .c-amber { color: var(--amber); }
     .c-red { color: var(--red); }
 
-    /* Layouts */
-    .grid-diag { display: grid; grid-template-columns: 1fr 1.65fr; gap: 14px; margin-bottom: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    /* Cards & Grids */
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+    .card-hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-title { font-size: 13.5px; font-weight: 600; color: var(--txt); }
+    .card-note { font-size: 11.5px; color: var(--dim); }
+    .grid-hero { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-2-asym { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 14px; }
 
-    /* Diagnostic narrative */
-    .diag-item {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-left-width: 3px;
-      margin-bottom: 9px;
-    }
-    .diag-item:last-child { margin-bottom: 0; }
-    .diag-item.ok { border-left-color: var(--emerald); }
-    .diag-item.warn { border-left-color: var(--amber); }
-    .diag-item.bad { border-left-color: var(--red); }
-    .diag-item.info { border-left-color: var(--blue); }
-    .diag-tag {
-      font-size: 10px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; margin-bottom: 3px;
-    }
-    .diag-txt { font-size: 12.5px; color: #d5dce6; line-height: 1.45; }
+    /* Hero narrative */
+    .hero-copy { font-size: 15px; line-height: 1.5; color: #dbe2ea; font-weight: 500; }
+    .hero-copy .hi-g { color: var(--green); font-weight: 700; }
+    .hero-copy .hi-a { color: var(--amber); font-weight: 700; }
+    .hero-copy .hi-r { color: var(--red); font-weight: 700; }
+    .hero-copy .hi-b { color: var(--blue); font-weight: 700; }
+    .hero-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .hm-l { font-size: 11px; color: var(--muted); }
+    .hm-v { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; margin-top: 3px; }
+    .hm-s { font-size: 10.5px; color: var(--dim); }
 
-    /* Segmented tabs inside cards */
-    .seg-tabs {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 3px;
-      gap: 2px;
+    /* Chart tabs */
+    .seg-tabs { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+    .seg-tab {
+      background: transparent; border: none; color: var(--muted); font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
     }
-    .seg-btn {
-      padding: 5px 10px; border-radius: 5px;
-      border: none; background: transparent;
-      color: var(--muted); font-size: 11.5px; font-weight: 600;
-      cursor: pointer; transition: 0.15s;
-    }
-    .seg-btn.active { background: var(--card-2); color: var(--text); }
+    .seg-tab.active { background: var(--card2); color: var(--txt); }
+    .chart-box { position: relative; height: 260px; width: 100%; }
 
-    .chart-box { position: relative; height: 270px; width: 100%; }
-    .chart-box-sm { position: relative; height: 230px; width: 100%; }
+    /* Funnel bars */
+    .funnel { display: flex; flex-direction: column; gap: 10px; }
+    .f-row { display: grid; grid-template-columns: 136px minmax(0, 1fr) 86px; align-items: center; gap: 10px; font-size: 12.5px; }
+    .f-lbl { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .f-track { height: 22px; background: rgba(255,255,255,0.04); border-radius: 5px; overflow: hidden; display: flex; align-items: center; }
+    .f-fill { height: 100%; border-radius: 5px; transition: width .4s ease; }
+    .f-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: right; color: var(--txt); white-space: nowrap; }
+    .f-val span { color: var(--dim); font-size: 10.5px; }
 
-    /* Horizontal Funnel */
-    .funnel-row {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .f-step {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px;
-      position: relative;
-    }
-    .f-step-num { font-size: 10px; color: var(--dim); font-family: 'JetBrains Mono', monospace; }
-    .f-step-name { font-size: 11.5px; color: var(--muted); margin: 2px 0 4px; font-weight: 600; }
-    .f-step-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; }
-    .f-step-bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.06); margin-top: 8px; overflow: hidden; }
-    .f-step-fill { height: 100%; border-radius: 2px; }
-    .f-step-note { font-size: 10.5px; color: var(--dim); margin-top: 5px; }
+    /* Stat kv table */
+    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .kv { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); gap: 8px; font-size: 12.5px; }
+    .kv-k { color: var(--muted); }
+    .kv-v { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--txt); white-space: nowrap; }
 
-    /* Double Strategy Stats Table */
-    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .kv-table { width: 100%; border-collapse: collapse; }
-    .kv-table tr { border-bottom: 1px solid var(--border); }
-    .kv-table tr:last-child { border-bottom: none; }
-    .kv-table td { padding: 8px 4px; font-size: 12.5px; }
-    .kv-table td:first-child { color: var(--muted); }
-    .kv-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    /* Heatmap */
+    .heat-wrap { overflow-x: auto; }
+    .heat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .h-cell {
+      border-radius: 8px; padding: 12px 11px; border: 1px solid var(--line);
+      cursor: pointer; transition: transform .12s ease, border-color .12s ease;
+    }
+    .h-cell:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.3); }
+    .h-cell.active { border-color: var(--green); box-shadow: inset 0 0 0 1px rgba(16,185,129,0.4); }
+    .h-day { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .h-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; margin-top: 4px; color: var(--green); }
+    .h-sub { font-size: 10.5px; color: rgba(238,242,246,0.72); margin-top: 2px; }
+    .h-detail {
+      margin-top: 12px; background: var(--bg); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .h-detail ul { margin-top: 8px; padding-left: 18px; color: #cbd5e1; font-size: 12.5px; }
+    .h-detail li { margin-bottom: 4px; }
 
-    /* Interactive Daily Heatmap */
-    .heatmap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; padding: 9px 10px; font-size: 11px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 10.5px;
+      font-weight: 600; font-family: 'JetBrains Mono', monospace; white-space: nowrap;
     }
-    .hm-cell {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.12s;
-      text-align: left;
-    }
-    .hm-cell:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-    .hm-cell.selected { border-color: var(--blue); box-shadow: inset 0 0 0 1px rgba(96,165,250,0.35); }
-    .hm-cell.lvl-4 { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.38); }
-    .hm-cell.lvl-3 { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.24); }
-    .hm-cell.lvl-2 { background: rgba(96, 165, 250, 0.12); border-color: rgba(96, 165, 250, 0.24); }
-    .hm-cell.lvl-1 { background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.22); }
-    .hm-date { font-size: 11px; font-weight: 600; color: var(--text); }
-    .hm-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; margin-top: 3px; }
-    .hm-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-    .hm-detail {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 13px 15px;
-    }
-    .hm-detail-list { margin-top: 8px; padding-left: 16px; color: #cbd5e1; font-size: 12.5px; }
-    .hm-detail-list li { margin-bottom: 4px; }
+    .p-g { background: var(--green-soft); color: #6ee7b7; }
+    .p-b { background: var(--blue-soft); color: #93c5fd; }
+    .p-a { background: var(--amber-soft); color: #fcd34d; }
+    .p-r { background: var(--red-soft); color: #fda4af; }
+    a.link { color: var(--blue); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+    a.link:hover { text-decoration: underline; }
 
-    /* Horizontal strategy win bars */
-    .hbar-row { margin-bottom: 12px; }
-    .hbar-row:last-child { margin-bottom: 0; }
-    .hbar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; gap: 8px; }
-    .hbar-track { height: 9px; border-radius: 4px; background: rgba(255,255,255,0.06); overflow: hidden; }
-    .hbar-fill { height: 100%; border-radius: 4px; }
-
-    /* Tables & Search */
-    .toolbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
-    }
-    .input {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 7px 11px;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 12.5px;
-      min-width: 220px;
+    /* Search */
+    .search {
+      background: var(--bg); border: 1px solid var(--line2); color: var(--txt);
+      padding: 8px 12px; border-radius: 8px; font-size: 12.5px; width: 100%; max-width: 300px;
       outline: none;
     }
-    .input:focus { border-color: var(--blue); }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table.data-table { width: 100%; border-collapse: collapse; min-width: 620px; }
-    table.data-table th {
-      text-align: left;
-      font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--muted);
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border-strong);
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    table.data-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
-      vertical-align: top;
-    }
-    table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px; border-radius: 5px;
-      font-size: 10.5px; font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
-      white-space: nowrap;
-    }
-    .b-emerald { background: var(--emerald-bg); color: var(--emerald); }
-    .b-blue { background: var(--blue-bg); color: var(--blue); }
-    .b-amber { background: var(--amber-bg); color: var(--amber); }
-    .b-red { background: var(--red-bg); color: var(--red); }
-
-    .link { color: var(--blue); text-decoration: none; font-weight: 500; }
-    .link:hover { text-decoration: underline; }
-
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
+    .search:focus { border-color: var(--blue); }
 
     .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .video-card {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .video-card video { width: 100%; border-radius: 6px; background: #000; max-height: 280px; }
+    .video-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .video-card video { width: 100%; border-radius: 6px; background: #000; max-height: 260px; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 10px; }
-
-    @media (max-width: 1280px) {
-      .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .funnel-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-hero, .grid-2-asym { grid-template-columns: 1fr; }
     }
-    @media (max-width: 960px) {
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
       .sidebar { display: none; }
-      .mobile-bar { display: block; }
-      .main { margin-left: 0; padding: 14px 12px 40px; }
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-diag, .grid-2, .grid-3, .kv-grid { grid-template-columns: 1fr; }
-      .funnel-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .input { min-width: 0; width: 100%; }
+      .mobile-nav { display: flex; }
+      .main { padding: 14px 12px 40px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .kv-grid { grid-template-columns: 1fr; }
+      .tb-title { font-size: 19px; }
+      .f-row { grid-template-columns: 108px minmax(0, 1fr) 74px; font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
-  <!-- Mobile Header & Scrollable Tab Bar -->
-  <header class="mobile-bar">
-    <div class="mobile-top">
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="s-brand">
+      <div class="s-brand-badge">CM</div>
       <div>
-        <div class="grotesk" style="font-weight:700;font-size:14px;">CARLOSMINDCASH <span class="c-emerald">STUDIO</span></div>
-        <div id="mUpdated" style="font-size:11px;color:var(--muted);">Cargando datos...</div>
+        <div class="s-brand-title">CARLOSMINDCASH</div>
+        <div class="s-brand-sub">Analytics Pro · Chile</div>
       </div>
-      <a class="btn btn-emerald" id="mDriveBtn" href="https://drive.google.com/drive/folders/1hmge73XZJ6zZTmptatcaiW2lvhl0GleG" target="_blank">Drive</a>
     </div>
-    <nav class="mobile-tabs" id="mobileTabs">
-      <button class="m-tab active" data-tab="resumen">Resumen</button>
-      <button class="m-tab" data-tab="historial">Historial por día</button>
-      <button class="m-tab" data-tab="catalogo">Catálogo / Reels</button>
-      <button class="m-tab" data-tab="formatos">Comparar Formatos</button>
-      <button class="m-tab" data-tab="bd">Base de Datos</button>
-      <button class="m-tab" data-tab="ventas">Ventas / Embudo</button>
+    <nav class="nav" id="desk-nav">
+      <button class="nav-btn active" data-v="resumen"><span class="nav-ico">◈</span>Resumen</button>
+      <button class="nav-btn" data-v="calendario"><span class="nav-ico">▦</span>Historial por día</button>
+      <button class="nav-btn" data-v="reels"><span class="nav-ico">▶</span>Reels &amp; Rendimiento</button>
+      <button class="nav-btn" data-v="formatos"><span class="nav-ico">▤</span>Comparar Formatos</button>
+      <button class="nav-btn" data-v="datos"><span class="nav-ico">◎</span>Base de Datos</button>
+      <button class="nav-btn" data-v="ventas"><span class="nav-ico">◆</span>Embudo &amp; Ventas</button>
     </nav>
-  </header>
+    <div class="side-foot">
+      <div><span class="live-dot"></span><span id="side-sync">Cargando...</span></div>
+      <div style="margin-top:4px;">@carlosmindcash · @carlosmindcash_</div>
+    </div>
+  </aside>
 
-  <div class="app-shell">
-    <!-- Fixed Desktop Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">CM</div>
-        <div>
-          <div class="brand-title">CARLOSMINDCASH</div>
-          <div class="brand-sub">@carlosmindcash · IG &amp; YT</div>
-        </div>
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="tb-title" id="page-title">Resumen General · @carlosmindcash</div>
+        <div class="tb-sub" id="page-sub">Cargando métricas reales...</div>
       </div>
-
-      <div class="nav-group" id="desktopTabs">
-        <div class="nav-label">Panel Institucional</div>
-        <button class="nav-btn active" data-tab="resumen"><span class="nav-left"><span class="dot"></span>Resumen</span><span class="nav-count">KPIs</span></button>
-        <button class="nav-btn" data-tab="historial"><span class="nav-left"><span class="dot"></span>Historial por día</span><span class="nav-count" id="cntHist">0</span></button>
-        <button class="nav-btn" data-tab="catalogo"><span class="nav-left"><span class="dot"></span>Catálogo / Reels</span><span class="nav-count" id="cntReels">0</span></button>
-        <button class="nav-btn" data-tab="formatos"><span class="nav-left"><span class="dot"></span>Comparar Formatos</span><span class="nav-count">A/B</span></button>
-        <button class="nav-btn" data-tab="bd"><span class="nav-left"><span class="dot"></span>Base de Datos</span><span class="nav-count" id="cntRefs">0</span></button>
-        <button class="nav-btn" data-tab="ventas"><span class="nav-left"><span class="dot"></span>Ventas / Embudo</span><span class="nav-count">$497K</span></button>
+      <div class="tb-actions">
+        <a class="btn" href="https://drive.google.com/drive/folders/1hmge73XZJ6zZTmptatcaiW2lvhl0GleG" target="_blank">Drive</a>
+        <button class="btn btn-primary" id="btn-sync" style="display:none;">☁ Subir 24/7</button>
+        <button class="btn btn-primary" id="btn-refresh">↻ Actualizar</button>
       </div>
+    </div>
 
-      <div class="sidebar-footer">
-        <div class="status-line">
-          <span><span class="live-dot"></span>En vivo</span>
-          <span class="mono" id="syncTimer">05:00</span>
-        </div>
-        <a class="btn" id="driveLink" href="https://drive.google.com/drive/folders/1hmge73XZJ6zZTmptatcaiW2lvhl0GleG" target="_blank">Carpeta Drive</a>
-        <button class="btn btn-emerald" id="btnSyncCloud" style="display:none;">Subir al Celular (24/7)</button>
-      </div>
-    </aside>
+    <!-- Mobile horizontal scrollable nav -->
+    <div class="mobile-nav" id="mob-nav">
+      <button class="btn btn-primary" data-v="resumen">Resumen</button>
+      <button class="btn" data-v="calendario">Historial</button>
+      <button class="btn" data-v="reels">Reels</button>
+      <button class="btn" data-v="formatos">Formatos</button>
+      <button class="btn" data-v="datos">Base Datos</button>
+      <button class="btn" data-v="ventas">Embudo</button>
+    </div>
 
-    <!-- Main Area -->
-    <main class="main">
-      <div class="topbar">
-        <div>
-          <h1 class="page-title" id="pageTitle">Resumen Ejecutivo</h1>
-          <div class="page-meta" id="pageMeta">Actualizado: -- · Fuente real: data.json</div>
-        </div>
-        <div class="topbar-right">
-          <span class="badge b-emerald" id="modeBadge">LOCAL</span>
-          <button class="btn" id="btnRefresh">Actualizar ahora</button>
-        </div>
-      </div>
+    <!-- VIEW 1: RESUMEN -->
+    <section class="view active" id="v-resumen">
+      <div class="kpi-grid" id="kpi-strip"></div>
 
-      <!-- TAB 1: RESUMEN -->
-      <section class="tab-pane active" id="tab-resumen">
-        <!-- 1. Tira superior de 8 KPIs compactos -->
-        <div class="kpi-strip" id="kpiStrip"></div>
-
-        <!-- 2. Diagnóstico automático + Gráfico interactivo con pestañas -->
-        <div class="grid-diag">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">Diagnóstico Automático</div>
-                <div class="card-sub">Lectura directa de métricas reales IG + YT</div>
-              </div>
-              <span class="badge b-blue">LIVE</span>
-            </div>
-            <div id="diagBox"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title" id="mainChartTitle">Rendimiento Trial Reels</div>
-                <div class="card-sub" id="mainChartSub">Comparativa exacta de vistas reales</div>
-              </div>
-              <div class="seg-tabs" id="chartModeTabs">
-                <button class="seg-btn active" data-cmode="trials">Trial Reels</button>
-                <button class="seg-btn" data-cmode="top10">Top 10 Reels</button>
-                <button class="seg-btn" data-cmode="daily">Salto por día</button>
-              </div>
-            </div>
-            <div class="chart-box"><canvas id="mainChart"></canvas></div>
-          </div>
-        </div>
-
-        <!-- 3. Embudo horizontal + Tabla doble de Estadísticas de la estrategia -->
-        <div class="card" style="margin-bottom:16px;">
+      <div class="grid-hero">
+        <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Embudo de Conversión y Rendimiento (90 días reales)</div>
-              <div class="card-sub">Desde alcance orgánico hasta aplicación a Mentoría de 3 meses ($497.000 CLP)</div>
-            </div>
-            <span class="badge b-red" id="ctrBadge">CTR Link: 0,4%</span>
+            <span class="card-title">Diagnóstico automático</span>
+            <span class="pill p-g">EN VIVO</span>
           </div>
-          <div class="funnel-row" id="funnelStrip"></div>
-          <div class="kv-grid">
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;">
-              <div class="card-title" style="margin-bottom:8px;font-size:12.5px;color:var(--blue);">Estadísticas de la Estrategia — Instagram</div>
-              <table class="kv-table" id="stratTableLeft"></table>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;">
-              <div class="card-title" style="margin-bottom:8px;font-size:12.5px;color:var(--emerald);">Estadísticas de la Estrategia — YouTube &amp; Embudo</div>
-              <table class="kv-table" id="stratTableRight"></table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Mapa de calor interactivo por día -->
-        <div class="card" style="margin-bottom:16px;">
-          <div class="card-hd">
-            <div>
-              <div class="card-title">Mapa de Calor Interactivo por Día</div>
-              <div class="card-sub">Haz clic en cualquier día para ver el resumen exacto y los eventos ejecutados</div>
-            </div>
-            <div style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted);">
-              <span class="badge b-amber">Base</span>
-              <span class="badge b-blue">Medio</span>
-              <span class="badge b-emerald">Alto / Hito</span>
-            </div>
-          </div>
-          <div class="heatmap-grid" id="heatmapGrid"></div>
-          <div class="hm-detail" id="heatmapDetail"></div>
-        </div>
-
-        <!-- 5. Barras horizontales "Cuándo gana la estrategia" + Distribución de rangos -->
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">Cuándo Gana la Estrategia (por Pilar / Formato)</div>
-                <div class="card-sub">Promedio real de vistas por categoría sobre el catálogo auditado</div>
-              </div>
-            </div>
-            <div id="winBars"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">Distribución de Rangos de Vistas</div>
-                <div class="card-sub">Conteo exacto de Reels por tramo de rendimiento</div>
-              </div>
-            </div>
-            <div class="chart-box-sm"><canvas id="distChart"></canvas></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: HISTORIAL POR DÍA -->
-      <section class="tab-pane" id="tab-historial">
-        <div class="card" style="margin-bottom:16px;">
-          <div class="card-hd">
-            <div>
-              <div class="card-title">Bitácora de Reels de Prueba (Trial Reels)</div>
-              <div class="card-sub">Validación real antes de subir a la cuadrícula principal</div>
-            </div>
-          </div>
-          <div id="trialFormWrap" style="display:none;margin-bottom:14px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
-            <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--emerald);">Registrar nuevo Trial Reel (guarda en data.json)</div>
-            <div class="form-grid">
-              <input class="input" id="tfTitle" placeholder="Título / código del Reel" />
-              <input class="input" id="tfViews" type="number" placeholder="Vistas exactas" />
-              <input class="input" id="tfSkip" type="number" step="0.1" placeholder="% Omisiones (3s)" />
-              <input class="input" id="tfAvg" type="number" placeholder="Segundos prom." />
-              <input class="input" id="tfFol" type="number" placeholder="Nuevos seguidores" />
-            </div>
-            <button class="btn btn-emerald" id="btnAddTrial">Guardar Trial Reel</button>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Fecha</th><th>Reel de Prueba</th><th>Vistas</th><th>Omisiones 3s</th><th>Prom.</th><th>Estado</th></tr></thead>
-              <tbody id="trialTableBody"></tbody>
-            </table>
-          </div>
+          <div class="hero-copy" id="hero-copy"></div>
+          <div class="hero-mini-grid" id="hero-minis"></div>
         </div>
 
         <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Historial Diario de Avance</div>
-              <div class="card-sub">Evolución real día a día y acciones completadas</div>
+            <span class="card-title">Curva de rendimiento</span>
+            <div class="seg-tabs" id="chart-tabs">
+              <button class="seg-tab active" data-cm="trials">Trial Reels</button>
+              <button class="seg-tab" data-cm="top10">Top 10 Reels</button>
+              <button class="seg-tab" data-cm="daily">Salto / día</button>
             </div>
-            <input class="input" id="searchHist" placeholder="Buscar en historial..." />
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Día</th><th>YT Subs</th><th>YT 48h</th><th>Resumen</th><th>Acciones clave</th></tr></thead>
-              <tbody id="histTableBody"></tbody>
-            </table>
-          </div>
+          <div class="chart-box"><canvas id="mainChart"></canvas></div>
         </div>
-      </section>
+      </div>
 
-      <!-- TAB 3: CATÁLOGO / REELS -->
-      <section class="tab-pane" id="tab-catalogo">
-        <div class="card" style="margin-bottom:16px;">
+      <div class="grid-2-asym">
+        <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Catálogo Completo de Reels Exactos</div>
-              <div class="card-sub">Cifras reales sin estimaciones · Haz clic en encabezados para ordenar</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input class="input" id="searchReels" placeholder="Buscar tema o código..." />
-              <div class="seg-tabs" id="verdictFilter">
-                <button class="seg-btn active" data-vf="ALL">Todos</button>
-                <button class="seg-btn" data-vf="GANADOR">Ganadores</button>
-                <button class="seg-btn" data-vf="MEDIO">Medios</button>
-                <button class="seg-btn" data-vf="BAJO">Bajos</button>
-              </div>
-            </div>
+            <span class="card-title">Qué pasa con tus Reels</span>
+            <span class="card-note">embudo real</span>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Código</th><th>Fecha</th><th>Tipo</th><th id="thSortViews">Vistas ▾</th><th>Tema / Diagnóstico</th><th>Veredicto</th><th>Enlace</th></tr></thead>
-              <tbody id="reelsTableBody"></tbody>
-            </table>
-          </div>
+          <div class="funnel" id="funnel-bars"></div>
         </div>
 
         <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Calendario y Cola de Subida (Drive)</div>
-              <div class="card-sub">Videos listos con fecha estimada, canal, CTA y enlace directo</div>
-            </div>
-            <input class="input" id="searchSched" placeholder="Filtrar cola de subida..." />
+            <span class="card-title">Estadísticas de la estrategia</span>
+            <span class="card-note">datos verificados</span>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>#</th><th>Fecha / Hora</th><th>Canal</th><th>Prioridad</th><th>Video / Título</th><th>CTA</th><th>Drive</th></tr></thead>
-              <tbody id="schedTableBody"></tbody>
-            </table>
-          </div>
+          <div class="kv-grid" id="kv-stats"></div>
         </div>
-      </section>
+      </div>
 
-      <!-- TAB 4: COMPARAR FORMATOS -->
-      <section class="tab-pane" id="tab-formatos">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-hd">
-              <div class="card-title c-emerald">Lo que SÍ Funciona (Patrones Ganadores)</div>
-            </div>
-            <div id="worksList"></div>
-          </div>
-          <div class="card">
-            <div class="card-hd">
-              <div class="card-title c-red">Lo que NO Funciona (Evitar)</div>
-            </div>
-            <div id="failsList"></div>
-          </div>
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Historial diario (mapa de calor)</span>
+          <span class="card-note">toca un día para ver lanzamientos</span>
         </div>
+        <div class="heat-wrap"><div class="heat-grid" id="heat-grid"></div></div>
+        <div class="h-detail" id="heat-detail"></div>
+      </div>
 
-        <div class="card" style="margin-bottom:16px;">
+      <div class="grid-2">
+        <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Playbook Antes → Después (Cómo rescatar lo que no pega)</div>
-              <div class="card-sub">Transformaciones accionables basadas en fallos reales del perfil</div>
-            </div>
+            <span class="card-title">Cuándo gana la estrategia</span>
+            <span class="card-note">promedio vistas por formato</span>
           </div>
-          <div class="grid-2" id="playbookGrid" style="margin-bottom:0;"></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-hd"><div class="card-title c-emerald">Top 15 Históricos (107K – 1,1M)</div></div>
-            <div class="table-wrap">
-              <table class="data-table" style="min-width:460px;">
-                <thead><tr><th>Vistas</th><th>Fecha</th><th>Tema</th><th>Por qué pegó</th></tr></thead>
-                <tbody id="top15Body"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-hd"><div class="card-title c-red">Peores 10 Recientes (4,3K – 8,9K)</div></div>
-            <div class="table-wrap">
-              <table class="data-table" style="min-width:460px;">
-                <thead><tr><th>Vistas</th><th>Fecha</th><th>Tema</th><th>Por qué falló</th></tr></thead>
-                <tbody id="bot10Body"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: BASE DE DATOS -->
-      <section class="tab-pane" id="tab-bd">
-        <div class="card" style="margin-bottom:16px;">
-          <div class="card-hd">
-            <div>
-              <div class="card-title">Referentes y Competencia Auditada</div>
-              <div class="card-sub">Cuentas clave del nicho negocios / finanzas / hooks</div>
-            </div>
-            <input class="input" id="searchRefs" placeholder="Buscar @handle o nicho..." />
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Handle</th><th>Nombre</th><th>Nicho</th><th>Qué replicar</th></tr></thead>
-              <tbody id="refsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-hd"><div class="card-title">Banco de Triple Hooks (Kallaway 0–3 s)</div></div>
-            <div class="table-wrap">
-              <table class="data-table" style="min-width:460px;">
-                <thead><tr><th>Pilar</th><th>Contexto + Lean In + Snapback</th><th>CTA</th></tr></thead>
-                <tbody id="hooksBody"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-hd"><div class="card-title">Top Videos YouTube (@carlosmindcash_)</div></div>
-            <div class="table-wrap">
-              <table class="data-table" style="min-width:420px;">
-                <thead><tr><th>Vistas</th><th>Dur.</th><th>Título</th><th>Nota</th></tr></thead>
-                <tbody id="ytBody"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="funnel" id="win-bars"></div>
         </div>
 
         <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Inventario de Videos Listos en PC</div>
-              <div class="card-sub" id="invSummary">Escaneando carpetas...</div>
-            </div>
+            <span class="card-title">Distribución de vistas en Reels</span>
+            <span class="card-note">cuántos caen en cada rango</span>
           </div>
-          <div class="video-grid" id="invGrid"></div>
+          <div class="chart-box" style="height:220px;"><canvas id="distChart"></canvas></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- TAB 6: VENTAS / EMBUDO -->
-      <section class="tab-pane" id="tab-ventas">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">Oferta Principal — Mentoría de 3 Meses</div>
-                <div class="card-sub">Producto High-Ticket para dueños de negocio</div>
-              </div>
-              <span class="badge b-emerald" id="offerPrice">$497.000 CLP</span>
-            </div>
-            <div id="offerBox"></div>
-          </div>
+    <!-- VIEW 2: HISTORIAL POR DÍA -->
+    <section class="view" id="v-calendario">
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Historial completo día por día</span>
+          <span class="card-note">IG + YouTube</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Día</th><th>YT Subs</th><th>YT 48h</th><th>Hitos</th><th>Resumen &amp; Lanzamientos</th></tr></thead>
+            <tbody id="hist-body"></tbody>
+          </table>
+        </div>
+      </div>
 
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">Protocolo Operativo de DMs (1 de Enero)</div>
-                <div class="card-sub">Reactivación segura tras levantamiento de restricción</div>
-              </div>
-              <span class="badge b-amber">ACTIVO 01-ENE</span>
-            </div>
-            <div class="diag-item ok">
-              <div class="diag-tag c-emerald">Paso 1 · Calentamiento Seguro (Días 1–3)</div>
-              <div class="diag-txt">Responder entre <strong>15 y 25 DMs/día</strong> variando el texto (nunca copy-paste idéntico) para evitar un nuevo bloqueo automático.</div>
-            </div>
-            <div class="diag-item info">
-              <div class="diag-tag c-blue">Paso 2 · Prioridad a Comentarios</div>
-              <div class="diag-txt">Atender primero a quienes comentaron <strong>"ORDEN"</strong>, <strong>"CRÉDITO"</strong>, <strong>"CAJA"</strong> o <strong>"MENTORÍA"</strong> enviando el link de la clase y respondiendo "Enviado" en el comentario.</div>
-            </div>
-            <div class="diag-item warn">
-              <div class="diag-tag c-amber">Paso 3 · Cuello de Botella del Perfil</div>
-              <div class="diag-txt">Reemplazar el enlace de Threads por el link directo a la Mentoría / WhatsApp de ventas para elevar el CTR actual de <strong>0,4%</strong> (149 clics / 37.022 visitas) a <strong>3–5%+</strong>.</div>
-            </div>
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Bitácora de Trial Reels (Reels de prueba)</span>
+          <span class="card-note">validación real antes del perfil</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Reel de prueba</th><th>Vistas</th><th>Omisiones 3s</th><th>Prom.</th><th>Estado</th></tr></thead>
+            <tbody id="trial-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REELS & RENDIMIENTO -->
+    <section class="view" id="v-reels">
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Catálogo real de Reels</span>
+          <input class="search" id="search-reels" placeholder="Buscar por título o código..." />
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Título</th><th>Tipo</th><th>Vistas</th><th>Rango</th><th>Link</th></tr></thead>
+            <tbody id="reels-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Cola de Subida en Drive</span>
+          <span class="card-note">videos listos para publicar</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Fecha / Hora</th><th>Canal</th><th>Video / Título</th><th>CTA</th><th>Drive</th></tr></thead>
+            <tbody id="sched-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: COMPARAR FORMATOS -->
+    <section class="view" id="v-formatos">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><span class="card-title c-green">Lo que SÍ funciona</span><span class="card-note">patrones validados</span></div>
+          <div id="works-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title c-red">Lo que NO funciona</span><span class="card-note">evitar siempre</span></div>
+          <div id="fails-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Antes → Después (Cómo rescatar formatos)</span><span class="card-note">playbook accionable</span></div>
+        <div class="grid-2" id="fix-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><span class="card-title c-green">Top 15 Históricos</span><span class="card-note">107K a 1,1M</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Vistas</th><th>Tema</th><th>Por qué pegó</th></tr></thead>
+              <tbody id="top15-body"></tbody>
+            </table>
           </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title c-red">Peores 10 Recientes</span><span class="card-note">4,3K a 8,9K</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Vistas</th><th>Tema</th><th>Por qué falló</th></tr></thead>
+              <tbody id="bot10-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: BASE DE DATOS -->
+    <section class="view" id="v-datos">
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Referentes &amp; Competencia</span>
+          <input class="search" id="search-refs" placeholder="Buscar @handle o nicho..." />
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Handle</th><th>Nombre</th><th>Nicho</th><th>Qué replicar</th></tr></thead>
+            <tbody id="refs-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><span class="card-title">Banco de Triple Hooks (Kallaway)</span><span class="card-note">0–3 s</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Pilar</th><th>Estructura 0–3 s</th><th>CTA</th></tr></thead>
+              <tbody id="hooks-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title">Top Videos YouTube</span><span class="card-note">@carlosmindcash_</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Vistas</th><th>Dur.</th><th>Título</th></tr></thead>
+              <tbody id="yt-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Inventario de Videos en PC</span>
+          <span class="card-note" id="inv-note">--</span>
+        </div>
+        <div class="video-grid" id="inv-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: EMBUDO & VENTAS -->
+    <section class="view" id="v-ventas">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <span class="card-title">Oferta Principal · Mentoría 3 Meses</span>
+            <span class="pill p-g" id="offer-price">$497.000 CLP</span>
+          </div>
+          <div id="offer-detail"></div>
         </div>
 
         <div class="card">
           <div class="card-hd">
-            <div>
-              <div class="card-title">Banco de Guiones y Producción</div>
-              <div class="card-sub">Guiones validados listos para grabar o producir</div>
-            </div>
+            <span class="card-title">Protocolo Seguro de DMs (Enero 2027)</span>
+            <span class="pill p-a">ACTIVO</span>
           </div>
-          <div id="scriptFormWrap" style="display:none;margin-bottom:14px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
-            <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--blue);">Agregar nuevo guion a data.json</div>
-            <div class="form-grid">
-              <input class="input" id="sfTitle" placeholder="Título del guion" />
-              <input class="input" id="sfFormat" placeholder="Formato (ej. Split Screen 30s)" />
-              <input class="input" id="sfCta" placeholder="CTA (ej. Comenta ORDEN)" />
-            </div>
-            <div class="form-grid">
-              <input class="input" id="sfHook" placeholder="Hook 0–3 s" />
-              <input class="input" id="sfBody" placeholder="Desarrollo" />
-            </div>
-            <button class="btn btn-emerald" id="btnAddScript">Guardar Guion</button>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>ID</th><th>Título</th><th>Formato</th><th>Hook 0–3 s</th><th>CTA</th><th>Estado</th></tr></thead>
-              <tbody id="scriptsBody"></tbody>
-            </table>
+          <div class="kv-grid" style="grid-template-columns:1fr;">
+            <div class="kv"><span class="kv-k">Ritmo seguro días 1–3</span><span class="kv-v c-green">15–25 DMs / día</span></div>
+            <div class="kv"><span class="kv-k">Prioridad #1</span><span class="kv-v">Comentarios "ORDEN" / "MENTORÍA"</span></div>
+            <div class="kv"><span class="kv-k">Cuello de botella actual</span><span class="kv-v c-red">Link Bio en Threads (0,4% CTR)</span></div>
+            <div class="kv"><span class="kv-k">Objetivo tras cambio link</span><span class="kv-v c-blue">3% – 5% CTR a Mentoría</span></div>
+            <div class="kv"><span class="kv-k">Horario óptimo publicación</span><span class="kv-v c-amber">19:30 – 20:45 CLST</span></div>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
 
-  <script>
-    const IS_CLOUD = document.documentElement.dataset.mode === 'cloud';
-    const fmt = (n) => Number(n || 0).toLocaleString('es-CL');
-    const fmtShort = (n) => {
-      n = Number(n || 0);
-      if (n >= 1e6) return (n / 1e6).toFixed(2).replace('.', ',') + 'M';
-      if (n >= 1e3) return (n / 1e3).toFixed(1).replace('.', ',') + 'K';
-      return String(n);
-    };
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Banco de Guiones</span><span class="card-note">producción</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Título</th><th>Formato</th><th>Hook 0–3 s</th><th>CTA</th><th>Estado</th></tr></thead>
+            <tbody id="scripts-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 
-    let STATE = null;
-    let mainChart = null;
-    let distChart = null;
-    let currentChartMode = 'trials';
-    let currentVerdict = 'ALL';
-    let sortViewsDesc = true;
-    let selectedDayIdx = 0;
-    let countdown = 300;
+<script>
+  const IS_CLOUD = document.documentElement.dataset.mode === 'cloud';
+  const fmt = (n) => Number(n || 0).toLocaleString('es-CL');
+  const fmtK = (n) => {
+    n = Number(n || 0);
+    if (n >= 1e6) return (n / 1e6).toFixed(2).replace('.', ',') + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace('.', ',') + 'K';
+    return String(n);
+  };
 
-    const TAB_TITLES = {
-      resumen: 'Resumen Ejecutivo',
-      historial: 'Historial por Día y Trial Reels',
-      catalogo: 'Catálogo Completo de Reels y Cola Drive',
-      formatos: 'Comparativa de Formatos y Patrones',
-      bd: 'Base de Datos (Referentes, Hooks, YouTube e Inventario)',
-      ventas: 'Ventas, Oferta High-Ticket y Embudo DM',
-    };
+  let DATA = null;
+  let mainChart = null;
+  let distChart = null;
+  let chartMode = 'trials';
+  let selDay = 0;
 
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
-      document.querySelectorAll('#desktopTabs .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('#mobileTabs .m-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.getElementById('pageTitle').textContent = TAB_TITLES[tab] || 'Resumen Ejecutivo';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  const VIEW_TITLES = {
+    resumen: 'Resumen General · @carlosmindcash',
+    calendario: 'Historial por Día',
+    reels: 'Reels & Rendimiento Real',
+    formatos: 'Comparar Formatos & Patrones',
+    datos: 'Base de Datos · Referentes & YouTube',
+    ventas: 'Embudo & Ventas · Mentoría $497K',
+  };
 
-    document.querySelectorAll('#desktopTabs .nav-btn, #mobileTabs .m-tab').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  function setView(v) {
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'v-' + v));
+    document.querySelectorAll('#desk-nav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+    document.querySelectorAll('#mob-nav .btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.v === v));
+    document.getElementById('page-title').textContent = VIEW_TITLES[v] || VIEW_TITLES.resumen;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('#desk-nav .nav-btn, #mob-nav .btn').forEach(b => {
+    b.addEventListener('click', () => setView(b.dataset.v));
+  });
+
+  document.querySelectorAll('#chart-tabs .seg-tab').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#chart-tabs .seg-tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      chartMode = b.dataset.cm;
+      if (DATA) renderMainChart(DATA);
     });
+  });
 
-    document.querySelectorAll('#chartModeTabs .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#chartModeTabs .seg-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentChartMode = btn.dataset.cmode;
-        if (STATE) renderMainChart(STATE);
-      });
+  document.getElementById('search-reels').addEventListener('input', () => DATA && renderReels(DATA));
+  document.getElementById('search-refs').addEventListener('input', () => DATA && renderRefs(DATA));
+  document.getElementById('btn-refresh').addEventListener('click', () => load());
+
+  if (!IS_CLOUD) {
+    const bs = document.getElementById('btn-sync');
+    bs.style.display = 'inline-block';
+    bs.addEventListener('click', async () => {
+      bs.textContent = 'Subiendo...';
+      try {
+        const r = await fetch('/api/sync-github', { method: 'POST' });
+        const j = await r.json();
+        bs.textContent = j.ok ? 'Listo 24/7 ✓' : 'Error';
+      } catch { bs.textContent = 'Error'; }
+      setTimeout(() => { bs.textContent = '☁ Subir 24/7'; }, 2500);
     });
+  }
 
-    document.querySelectorAll('#verdictFilter .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#verdictFilter .seg-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentVerdict = btn.dataset.vf;
-        if (STATE) renderReelsTable(STATE);
-      });
-    });
+  function renderKPIs(d) {
+    const acc = d.account || {};
+    const i90 = d.insights_90d || {};
+    const i30 = d.insights_30d || {};
+    const yt = d.yt_studio || {};
+    const reels = d.all_reels_exact || [];
+    const top15 = d.top_15_historical || [];
+    const over30 = reels.filter(r => r.views >= 30000).length;
+    const avgTop = Math.round(top15.reduce((a, b) => a + (b.views || 0), 0) / Math.max(1, top15.length));
+    const best = Math.max(0, ...reels.map(r => r.views || 0));
+    const t06 = (d.trial_log || []).find(t => (t.title || '').includes('T06')) || { views: 0 };
 
-    document.getElementById('thSortViews').addEventListener('click', () => {
-      sortViewsDesc = !sortViewsDesc;
-      document.getElementById('thSortViews').textContent = sortViewsDesc ? 'Vistas ▾' : 'Vistas ▴';
-      if (STATE) renderReelsTable(STATE);
-    });
+    const kpis = [
+      { l: 'Seguidores IG', v: fmt(acc.followers), s: `${acc.posts || 0} posts · ${acc.following || 0} seg.`, c: 'c-green' },
+      { l: 'Vistas IG 90d', v: fmtK(i90.views), s: `${i90.views_non_followers_pct || 0}% no seg.`, c: 'c-blue' },
+      { l: 'Vistas IG 30d', v: fmtK(i30.views), s: `${i30.views_non_followers_pct || 0}% no seg.`, c: 'c-blue' },
+      { l: 'Trial Top (T06)', v: fmt(t06.views), s: `${t06.skip_pct || 0}% omisiones`, c: 'c-green' },
+      { l: 'Sobre 30K', v: String(over30), s: `${Math.round((over30 / Math.max(1, reels.length)) * 100)}% de ${reels.length}`, c: 'c-green' },
+      { l: 'Prom. Top 15', v: fmtK(avgTop), s: 'vistas reales', c: 'c-amber' },
+      { l: 'Mejor Reel', v: fmtK(best), s: 'top histórico', c: 'c-green' },
+      { l: 'YouTube 28d', v: yt.views_28d_label || fmtK(yt.views_28d), s: `${yt.subscribers || 0} subs · ${fmt(yt.views_48h)} 48h`, c: 'c-blue' },
+    ];
+    document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
+      <div class="kpi">
+        <div class="kpi-l">${k.l}</div>
+        <div class="kpi-v ${k.c}">${k.v}</div>
+        <div class="kpi-s">${k.s}</div>
+      </div>
+    `).join('');
+  }
 
-    ['searchReels', 'searchHist', 'searchSched', 'searchRefs'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', () => {
-        if (!STATE) return;
-        if (id === 'searchReels') renderReelsTable(STATE);
-        if (id === 'searchHist') renderHistoryTable(STATE);
-        if (id === 'searchSched') renderScheduleTable(STATE);
-        if (id === 'searchRefs') renderRefsTable(STATE);
-      });
-    });
+  function renderHero(d) {
+    const acc = d.account || {};
+    const i90 = d.insights_90d || {};
+    const yt = d.yt_studio || {};
+    const reels = d.all_reels_exact || [];
+    const over30 = reels.filter(r => r.views >= 30000).length;
+    const pct30 = Math.round((over30 / Math.max(1, reels.length)) * 100);
+    const ctr = i90.profile_visits ? ((i90.external_link_taps / i90.profile_visits) * 100).toFixed(2).replace('.', ',') : '0,00';
+    const ratio = acc.followers ? (i90.views / acc.followers).toFixed(1) : '0';
+    const t06 = (d.trial_log || []).find(t => (t.title || '').includes('T06')) || { views: 0 };
 
-    document.getElementById('btnRefresh').addEventListener('click', () => loadData());
+    document.getElementById('hero-copy').innerHTML = `
+      En 90 días, <strong>@carlosmindcash</strong> acumuló <span class="hi-g">${fmt(i90.views)} vistas</span> y <span class="hi-b">${fmt(i90.profile_visits)} visitas al perfil</span> con <span class="hi-g">${fmt(acc.followers)} seguidores</span>. El nuevo Trial Reel <strong>T06 ("Te falta ORDEN")</strong> explotó a <span class="hi-g">${fmt(t06.views)} vistas</span>, pero hoy solo <span class="hi-r">${fmt(i90.external_link_taps)} personas (${ctr}%)</span> tocan el enlace por apuntar a Threads.
+    `;
+    document.getElementById('hero-minis').innerHTML = `
+      <div><div class="hm-l">Tasa sobre 30K</div><div class="hm-v c-green">${pct30}%</div><div class="hm-s">${over30} de ${reels.length} Reels</div></div>
+      <div><div class="hm-l">CTR Link Bio</div><div class="hm-v c-red">${ctr}%</div><div class="hm-s">${fmt(i90.external_link_taps)} clics en 90d</div></div>
+      <div><div class="hm-l">YouTube @carlosmindcash_</div><div class="hm-v c-blue">${fmt(yt.subscribers)} subs</div><div class="hm-s">${fmt(yt.views_48h)} vistas 48h</div></div>
+      <div><div class="hm-l">Ratio vistas/seguidor</div><div class="hm-v c-amber">${ratio}×</div><div class="hm-s">alcance orgánico 90d</div></div>
+    `;
+  }
 
-    if (!IS_CLOUD) {
-      document.getElementById('btnSyncCloud').style.display = 'inline-flex';
-      document.getElementById('trialFormWrap').style.display = 'block';
-      document.getElementById('scriptFormWrap').style.display = 'block';
-      document.getElementById('modeBadge').textContent = 'LOCAL 24/7';
-      document.getElementById('btnSyncCloud').addEventListener('click', async () => {
-        const b = document.getElementById('btnSyncCloud');
-        b.textContent = 'Subiendo...';
-        try {
-          const r = await fetch('/api/sync-github', { method: 'POST' });
-          const j = await r.json();
-          b.textContent = j.ok ? 'Actualizado en 24/7' : 'Error al subir';
-        } catch { b.textContent = 'Error de red'; }
-        setTimeout(() => { b.textContent = 'Subir al Celular (24/7)'; }, 3000);
-      });
-      document.getElementById('btnAddTrial').addEventListener('click', async () => {
-        const payload = {
-          title: document.getElementById('tfTitle').value,
-          views: Number(document.getElementById('tfViews').value || 0),
-          skip_pct: Number(document.getElementById('tfSkip').value || 0),
-          avg_sec: Number(document.getElementById('tfAvg').value || 0),
-          followers: Number(document.getElementById('tfFol').value || 0),
-        };
-        if (!payload.title) return;
-        await fetch('/api/trial-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        document.getElementById('tfTitle').value = '';
-        loadData();
-      });
-      document.getElementById('btnAddScript').addEventListener('click', async () => {
-        const payload = {
-          title: document.getElementById('sfTitle').value,
-          format: document.getElementById('sfFormat').value,
-          cta: document.getElementById('sfCta').value,
-          hook: document.getElementById('sfHook').value,
-          body: document.getElementById('sfBody').value,
-        };
-        if (!payload.title) return;
-        await fetch('/api/scripts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        document.getElementById('sfTitle').value = '';
-        loadData();
-      });
+  function renderMainChart(d) {
+    const ctx = document.getElementById('mainChart').getContext('2d');
+    if (mainChart) mainChart.destroy();
+    let labels = [], values = [], fill = 'rgba(245, 158, 11, 0.16)', stroke = '#f59e0b';
+
+    if (chartMode === 'trials') {
+      const list = (d.trial_log || []).slice(0, 8);
+      labels = list.map(x => (x.title || '').slice(0, 18));
+      values = list.map(x => Number(x.views || 0));
+      fill = 'rgba(16, 185, 129, 0.16)';
+      stroke = '#10b981';
+    } else if (chartMode === 'top10') {
+      const list = (d.top_15_historical || []).slice(0, 10);
+      labels = list.map(x => (x.code || '').slice(0, 11));
+      values = list.map(x => Number(x.views || 0));
+      fill = 'rgba(96, 165, 250, 0.16)';
+      stroke = '#60a5fa';
     } else {
-      document.getElementById('modeBadge').textContent = 'CLOUD 24/7';
+      const list = [...(d.daily_history || [])].reverse();
+      labels = list.map(x => x.day);
+      values = list.map(x => Number(x.yt_48h || 0));
+      fill = 'rgba(245, 158, 11, 0.16)';
+      stroke = '#f59e0b';
     }
 
-    function renderKPIs(d) {
-      const i90 = d.insights_90d || {};
-      const i30 = d.insights_30d || {};
-      const yt = d.yt_studio || {};
-      const acc = d.account || {};
-      const trials = d.trial_log || [];
-      const t06 = trials.find(t => (t.title || '').includes('T06')) || trials[0] || { views: 0 };
-      const ctr = i90.profile_visits ? ((i90.external_link_taps / i90.profile_visits) * 100).toFixed(2).replace('.', ',') : '0,00';
-
-      const items = [
-        { lbl: 'Seguidores IG', val: fmt(acc.followers), sub: `${acc.posts || 0} posts · ${acc.following || 0} seg.`, cls: '' },
-        { lbl: 'Vistas IG 90d', val: fmtShort(i90.views), sub: `${i90.views_non_followers_pct || 0}% no seguidores`, cls: 'c-blue' },
-        { lbl: 'Vistas IG 30d', val: fmtShort(i30.views), sub: `${i30.views_non_followers_pct || 0}% no seguidores`, cls: 'c-blue' },
-        { lbl: 'Interacciones 90d', val: fmtShort(i90.interactions), sub: `${i90.reels_interactions_pct || 0}% desde Reels`, cls: 'c-emerald' },
-        { lbl: 'Visitas Perfil', val: fmt(i90.profile_visits), sub: `${fmt(i30.profile_visits)} en 30 días`, cls: '' },
-        { lbl: 'Clics Link Bio', val: fmt(i90.external_link_taps), sub: `CTR ${ctr}% (fuga)`, cls: 'c-red' },
-        { lbl: 'Trial Ganador', val: fmt(t06.views), sub: `T06 · ${t06.skip_pct || 0}% omisiones`, cls: 'c-emerald' },
-        { lbl: 'YouTube 28d', val: yt.views_28d_label || fmtShort(yt.views_28d), sub: `${yt.subscribers || 0} subs · ${fmt(yt.views_48h)} 48h`, cls: 'c-amber' },
-      ];
-      document.getElementById('kpiStrip').innerHTML = items.map(k => `
-        <div class="kpi">
-          <div class="kpi-lbl">${k.lbl}</div>
-          <div class="kpi-val ${k.cls}">${k.val}</div>
-          <div class="kpi-sub">${k.sub}</div>
-        </div>
-      `).join('');
-    }
-
-    function renderDiagnostic(d) {
-      const i90 = d.insights_90d || {};
-      const i30 = d.insights_30d || {};
-      const trials = d.trial_log || [];
-      const t06 = trials.find(t => (t.title || '').includes('T06')) || { views: 0 };
-      const ctr = i90.profile_visits ? ((i90.external_link_taps / i90.profile_visits) * 100).toFixed(2).replace('.', ',') : '0,00';
-      const botAvg = Math.round((d.bottom_10_recent || []).reduce((a, b) => a + (b.views || 0), 0) / Math.max(1, (d.bottom_10_recent || []).length));
-      const topAvg = Math.round((d.top_15_historical || []).reduce((a, b) => a + (b.views || 0), 0) / Math.max(1, (d.top_15_historical || []).length));
-
-      document.getElementById('diagBox').innerHTML = `
-        <div class="diag-item ok">
-          <div class="diag-tag c-emerald">Ventaja Probada · Formato Ganador</div>
-          <div class="diag-txt"><strong>T06 ("Te falta ORDEN") alcanzó ${fmt(t06.views)} vistas</strong> en Trial Reels (31 s, dolor pyme real). Los Top 15 promedian <strong>${fmt(topAvg)}</strong> vistas vs <strong>${fmt(botAvg)}</strong> en motivación genérica (<strong>${Math.round(topAvg / Math.max(1, botAvg))}x</strong> más alcance).</div>
-        </div>
-        <div class="diag-item bad">
-          <div class="diag-tag c-red">Cuello de Botella Crítico · Conversión</div>
-          <div class="diag-txt">En 90 días entraron <strong>${fmt(i90.profile_visits)}</strong> visitas al perfil pero solo <strong>${fmt(i90.external_link_taps)}</strong> tocaron el link (<strong>${ctr}%</strong>). El enlace apunta a Threads en vez de la Mentoría ($497.000 CLP).</div>
-        </div>
-        <div class="diag-item warn">
-          <div class="diag-tag c-amber">Regla de Horario &amp; Distribución</div>
-          <div class="diag-txt">El <strong>${i30.views_non_followers_pct || 59.6}%</strong> de vistas en 30d son no seguidores y el <strong>${i30.auto_translations_pct || 19.9}%</strong> viene de traducciones automáticas. Ventana óptima de publicación: <strong>${i30.peak_hours_cl || '19:30–20:45 CLST'}</strong>.</div>
-        </div>
-        <div class="diag-item info">
-          <div class="diag-tag c-blue">Acción Inmediata (Enero 2027)</div>
-          <div class="diag-txt">Liberar <strong>T06 (${fmt(t06.views)})</strong> en horario pico con comentario fijado <strong>"ORDEN"</strong> y reactivar DMs de forma gradual (15–25/día) hacia dueños de negocio.</div>
-        </div>
-      `;
-    }
-
-    function renderMainChart(d) {
-      const ctx = document.getElementById('mainChart').getContext('2d');
-      if (mainChart) mainChart.destroy();
-      let labels = [], values = [], colors = [], title = '', sub = '', type = 'bar';
-
-      if (currentChartMode === 'trials') {
-        const list = (d.trial_log || []).slice(0, 10);
-        labels = list.map(x => (x.title || '').slice(0, 22));
-        values = list.map(x => Number(x.views || 0));
-        colors = values.map(v => v >= 30000 ? '#10b981' : v >= 5000 ? '#f59e0b' : '#f43f5e');
-        title = 'Rendimiento Trial Reels (Exacto)';
-        sub = 'Verde >30K (ganador) · Ámbar 5K–30K · Rojo <5K (reciclado/bajo)';
-      } else if (currentChartMode === 'top10') {
-        const list = (d.top_15_historical || []).slice(0, 10);
-        labels = list.map(x => (x.topic || x.code || '').slice(0, 22));
-        values = list.map(x => Number(x.views || 0));
-        colors = values.map(v => v >= 500000 ? '#10b981' : '#60a5fa');
-        title = 'Top 10 Reels Históricos (@carlosmindcash)';
-        sub = 'Temas con mayor tracción real (107K a 1,1M vistas)';
-      } else {
-        type = 'line';
-        const list = [...(d.daily_history || [])].reverse();
-        labels = list.map(x => x.day);
-        values = list.map(x => Number(x.yt_48h || 0));
-        title = 'Salto por Día — Tracción YouTube 48h';
-        sub = 'Evolución diaria registrada en bitácora real';
-      }
-
-      document.getElementById('mainChartTitle').textContent = title;
-      document.getElementById('mainChartSub').textContent = sub;
-
-      mainChart = new Chart(ctx, {
-        type,
-        data: {
-          labels,
-          datasets: [{
-            label: 'Vistas reales',
-            data: values,
-            backgroundColor: type === 'line' ? 'rgba(96,165,250,0.14)' : colors,
-            borderColor: type === 'line' ? '#60a5fa' : colors,
-            borderWidth: type === 'line' ? 2 : 0,
-            borderRadius: type === 'bar' ? 5 : 0,
-            fill: type === 'line',
-            tension: 0.25,
-            pointRadius: 4,
-            pointBackgroundColor: '#60a5fa',
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0f131b',
-              borderColor: 'rgba(255,255,255,0.14)',
-              borderWidth: 1,
-              titleColor: '#f1f5f9',
-              bodyColor: '#cbd5e1',
-              callbacks: { label: (c) => ` ${fmt(c.raw)} vistas` }
-            }
-          },
-          scales: {
-            x: { ticks: { color: '#8b95a7', font: { size: 10.5 } }, grid: { display: false } },
-            y: {
-              ticks: { color: '#8b95a7', font: { family: 'JetBrains Mono', size: 10.5 }, callback: v => fmtShort(v) },
-              grid: { color: 'rgba(255,255,255,0.05)' }
-            }
+    mainChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: fill,
+          borderColor: stroke,
+          borderWidth: 2,
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0f131b',
+            borderColor: 'rgba(255,255,255,0.14)',
+            borderWidth: 1,
+            callbacks: { label: c => ` ${fmt(c.raw)} vistas` }
           }
-        }
-      });
-    }
-
-    function renderFunnelAndStrategy(d) {
-      const i90 = d.insights_90d || {};
-      const i30 = d.insights_30d || {};
-      const yt = d.yt_studio || {};
-      const ctr = i90.profile_visits ? ((i90.external_link_taps / i90.profile_visits) * 100).toFixed(2).replace('.', ',') : '0,00';
-      document.getElementById('ctrBadge').textContent = `CTR Link: ${ctr}%`;
-
-      const steps = [
-        { n: '01', name: 'Vistas Totales 90d', val: fmtShort(i90.views), pct: 100, col: '#60a5fa', note: `${fmtShort(i90.views_ig)} IG + ${fmtShort(i90.views_fb)} FB` },
-        { n: '02', name: 'Espectadores Únicos', val: fmtShort(i90.viewers), pct: 72, col: '#60a5fa', note: `${i90.views_non_followers_pct || 54.4}% no seguidores` },
-        { n: '03', name: 'Interacciones', val: fmtShort(i90.interactions), pct: 48, col: '#10b981', note: `${i90.reels_interactions_pct || 86.5}% desde Reels` },
-        { n: '04', name: 'Visitas al Perfil', val: fmt(i90.profile_visits), pct: 28, col: '#f59e0b', note: `${fmt(i30.profile_visits)} en últimos 30d` },
-        { n: '05', name: 'Clics Enlace Bio', val: fmt(i90.external_link_taps), pct: 8, col: '#f43f5e', note: `CTR ${ctr}% (fuga Threads)` },
-        { n: '06', name: 'Mentoría 3 Meses', val: '$497K', pct: 15, col: '#10b981', note: 'Dueños de negocio / pymes' },
-      ];
-      document.getElementById('funnelStrip').innerHTML = steps.map(s => `
-        <div class="f-step">
-          <div class="f-step-num">ETAPA ${s.n}</div>
-          <div class="f-step-name">${s.name}</div>
-          <div class="f-step-val" style="color:${s.col};">${s.val}</div>
-          <div class="f-step-bar"><div class="f-step-fill" style="width:${s.pct}%;background:${s.col};"></div></div>
-          <div class="f-step-note">${s.note}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('stratTableLeft').innerHTML = [
-        ['Vistas IG (90d / 30d)', `${fmtShort(i90.views)} / ${fmtShort(i30.views)}`],
-        ['Alcance No Seguidores (30d)', `${i30.views_non_followers_pct || 0}%`],
-        ['Interacciones No Seguidores', `${i30.interactions_non_followers_pct || 0}%`],
-        ['Cuentas que Interactuaron (90d)', fmt(i90.accounts_engaged)],
-        ['Peso de Reels en Vistas', `${i90.reels_views_pct || 0}%`],
-        ['Traducciones Automáticas (30d)', `${i30.auto_translations_pct || 0}%`],
-      ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
-
-      const inv = d.inventory || {};
-      const totalLocal = Object.values(inv).reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0);
-      document.getElementById('stratTableRight').innerHTML = [
-        ['YouTube Vistas (28d)', `${yt.views_28d_label || fmtShort(yt.views_28d)} (${yt.views_28d_delta || ''})`],
-        ['YouTube Vistas (48h)', fmt(yt.views_48h)],
-        ['Suscriptores YouTube', `${fmt(yt.subscribers)} (${yt.videos_total || 0} videos)`],
-        ['Reels Auditados Exactos', `${(d.all_reels_exact || []).length} reels`],
-        ['Videos Listos en Inventario', `${totalLocal} archivos MP4`],
-        ['Horario Pico Chile', '19:30 – 20:45 CLST'],
-      ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
-    }
-
-    function renderHeatmap(d) {
-      const days = d.daily_history || [];
-      if (!days.length) return;
-      if (selectedDayIdx >= days.length) selectedDayIdx = 0;
-
-      document.getElementById('heatmapGrid').innerHTML = days.map((dy, idx) => {
-        const acts = (dy.actions || []).length;
-        const v48 = Number(dy.yt_48h || 0);
-        const lvl = v48 >= 2000 || acts >= 3 ? 'lvl-4' : v48 >= 1000 ? 'lvl-3' : acts >= 2 ? 'lvl-2' : 'lvl-1';
-        return `
-          <button class="hm-cell ${lvl} ${idx === selectedDayIdx ? 'selected' : ''}" data-day-idx="${idx}">
-            <div class="hm-date">${dy.day}</div>
-            <div class="hm-val">${acts} hitos</div>
-            <div class="hm-sub">YT 48h: ${fmt(v48)}</div>
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.hm-cell').forEach(c => {
-        c.addEventListener('click', () => {
-          selectedDayIdx = Number(c.dataset.dayIdx);
-          renderHeatmap(d);
-        });
-      });
-
-      const cur = days[selectedDayIdx];
-      document.getElementById('heatmapDetail').innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-          <strong class="grotesk" style="font-size:13.5px;">${cur.day}</strong>
-          <div style="display:flex;gap:8px;">
-            <span class="badge b-blue">YT Subs: ${fmt(cur.yt_subs)}</span>
-            <span class="badge b-emerald">YT 48h: ${fmt(cur.yt_48h)}</span>
-          </div>
-        </div>
-        <div style="font-size:12.5px;color:#cbd5e1;">${cur.summary || ''}</div>
-        <ul class="hm-detail-list">${(cur.actions || []).map(a => `<li>${a}</li>`).join('')}</ul>
-      `;
-    }
-
-    function renderWinBarsAndDist(d) {
-      const reels = d.all_reels_exact || [];
-      const buckets = {
-        'Bancos / Deuda Buena': { sum: 0, n: 0, col: '#10b981' },
-        'Autos / Activos Reales': { sum: 0, n: 0, col: '#60a5fa' },
-        'Orden Pyme / Caja': { sum: 0, n: 0, col: '#10b981' },
-        'Casos / Terreno': { sum: 0, n: 0, col: '#f59e0b' },
-        'Motivación Genérica': { sum: 0, n: 0, col: '#f43f5e' },
-      };
-
-      reels.forEach(r => {
-        const t = (r.topic || '').toLowerCase();
-        const v = Number(r.views || 0);
-        let key = 'Motivación Genérica';
-        if (/banco|deuda|crédito|credito|santander|sistema|apalancamiento/.test(t)) key = 'Bancos / Deuda Buena';
-        else if (/lambo|ferrari|porsche|auto|hectárea|cabaña|casa/.test(t)) key = 'Autos / Activos Reales';
-        else if (/orden|caja|negocio|empresa|pyme|excedente|ganancia|sueldo/.test(t)) key = 'Orden Pyme / Caja';
-        else if (/niño|terreno|alumno|mujer|pobres/.test(t)) key = 'Casos / Terreno';
-        buckets[key].sum += v;
-        buckets[key].n += 1;
-      });
-
-      const rows = Object.entries(buckets)
-        .map(([name, b]) => ({ name, avg: b.n ? Math.round(b.sum / b.n) : 0, n: b.n, col: b.col }))
-        .sort((a, b) => b.avg - a.avg);
-      const maxAvg = Math.max(1, ...rows.map(r => r.avg));
-
-      document.getElementById('winBars').innerHTML = rows.map(r => `
-        <div class="hbar-row">
-          <div class="hbar-top">
-            <span style="font-weight:600;">${r.name} <span style="color:var(--dim);font-weight:400;">(${r.n} reels)</span></span>
-            <span class="mono" style="color:${r.col};font-weight:700;">${fmt(r.avg)} prom.</span>
-          </div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:${Math.max(4, Math.round((r.avg / maxAvg) * 100))}%;background:${r.col};"></div></div>
-        </div>
-      `).join('');
-
-      // Distribution ranges
-      const ranges = [
-        { lbl: '> 500K', n: 0, col: '#10b981' },
-        { lbl: '100K – 500K', n: 0, col: '#34d399' },
-        { lbl: '30K – 100K', n: 0, col: '#60a5fa' },
-        { lbl: '10K – 30K', n: 0, col: '#f59e0b' },
-        { lbl: '< 10K', n: 0, col: '#f43f5e' },
-      ];
-      reels.forEach(r => {
-        const v = Number(r.views || 0);
-        if (v >= 500000) ranges[0].n++;
-        else if (v >= 100000) ranges[1].n++;
-        else if (v >= 30000) ranges[2].n++;
-        else if (v >= 10000) ranges[3].n++;
-        else ranges[4].n++;
-      });
-
-      const ctx = document.getElementById('distChart').getContext('2d');
-      if (distChart) distChart.destroy();
-      distChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ranges.map(x => x.lbl),
-          datasets: [{
-            data: ranges.map(x => x.n),
-            backgroundColor: ranges.map(x => x.col),
-            borderRadius: 5,
-          }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0f131b',
-              borderColor: 'rgba(255,255,255,0.14)',
-              borderWidth: 1,
-              callbacks: { label: c => ` ${c.raw} reels` }
-            }
-          },
-          scales: {
-            x: { ticks: { color: '#8b95a7', font: { size: 11 } }, grid: { display: false } },
-            y: { ticks: { color: '#8b95a7', stepSize: 2, font: { family: 'JetBrains Mono', size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
-          }
+        scales: {
+          x: { ticks: { color: '#8b95a5', font: { size: 11 } }, grid: { display: false } },
+          y: { ticks: { color: '#8b95a5', font: { family: 'JetBrains Mono', size: 11 }, callback: v => fmtK(v) }, grid: { color: 'rgba(255,255,255,0.05)' } }
         }
-      });
-    }
-
-    function renderTrialAndHistory(d) {
-      document.getElementById('trialTableBody').innerHTML = (d.trial_log || []).map(t => {
-        const st = (t.status || '').toUpperCase();
-        const bcls = st.includes('GANADOR') ? 'b-emerald' : st.includes('DESCARTAR') ? 'b-red' : 'b-amber';
-        return `<tr>
-          <td class="mono">${t.date || '-'}</td>
-          <td style="font-weight:600;">${t.title}</td>
-          <td class="mono" style="font-weight:700;">${fmt(t.views)}</td>
-          <td class="mono">${t.skip_pct ? t.skip_pct + '%' : '-'}</td>
-          <td class="mono">${t.avg_sec ? t.avg_sec + ' s' : '-'}</td>
-          <td><span class="badge ${bcls}">${st || 'PRUEBA'}</span></td>
-        </tr>`;
-      }).join('');
-      renderHistoryTable(d);
-    }
-
-    function renderHistoryTable(d) {
-      const q = (document.getElementById('searchHist')?.value || '').toLowerCase();
-      const rows = (d.daily_history || []).filter(x =>
-        (x.day + ' ' + x.summary + ' ' + (x.actions || []).join(' ')).toLowerCase().includes(q)
-      );
-      document.getElementById('histTableBody').innerHTML = rows.map(x => `<tr>
-        <td style="font-weight:600;white-space:nowrap;">${x.day}</td>
-        <td class="mono">${fmt(x.yt_subs)}</td>
-        <td class="mono c-blue">${fmt(x.yt_48h)}</td>
-        <td style="color:#cbd5e1;">${x.summary}</td>
-        <td><ul style="padding-left:14px;color:var(--muted);font-size:12px;">${(x.actions || []).map(a => `<li>${a}</li>`).join('')}</ul></td>
-      </tr>`).join('');
-    }
-
-    function renderReelsTable(d) {
-      const q = (document.getElementById('searchReels')?.value || '').toLowerCase();
-      let list = [...(d.all_reels_exact || [])];
-      if (currentVerdict !== 'ALL') {
-        list = list.filter(r => (r.verdict || '').toUpperCase().includes(currentVerdict));
       }
-      if (q) {
-        list = list.filter(r => (r.code + ' ' + r.topic + ' ' + r.type + ' ' + r.date).toLowerCase().includes(q));
-      }
-      list.sort((a, b) => sortViewsDesc ? (b.views - a.views) : (a.views - b.views));
+    });
+  }
 
-      document.getElementById('reelsTableBody').innerHTML = list.map(r => {
-        const v = (r.verdict || '').toUpperCase();
-        const bcls = v.includes('GANADOR') ? 'b-emerald' : v.includes('BAJO') || v.includes('DESCARTAR') ? 'b-red' : 'b-amber';
-        return `<tr>
-          <td class="mono" style="color:var(--muted);">${r.code}</td>
-          <td style="white-space:nowrap;">${r.date || '-'}</td>
-          <td><span class="badge b-blue">${r.type || 'Reel'}</span></td>
-          <td class="mono" style="font-weight:700;">${fmt(r.views)}</td>
-          <td>${r.topic}</td>
-          <td><span class="badge ${bcls}">${r.verdict || '-'}</span></td>
-          <td>${r.url ? `<a class="link" href="${r.url}" target="_blank">Abrir</a>` : '-'}</td>
-        </tr>`;
-      }).join('');
-    }
+  function renderFunnelAndKV(d) {
+    const reels = d.all_reels_exact || [];
+    const n = Math.max(1, reels.length);
+    const c10 = reels.filter(r => r.views >= 10000).length;
+    const c30 = reels.filter(r => r.views >= 30000).length;
+    const c100 = reels.filter(r => r.views >= 100000).length;
+    const c500 = reels.filter(r => r.views >= 500000).length;
 
-    function renderScheduleTable(d) {
-      const q = (document.getElementById('searchSched')?.value || '').toLowerCase();
-      const rows = (d.upload_schedule || []).filter(s =>
-        (s.title + ' ' + s.file + ' ' + s.channel + ' ' + s.cta).toLowerCase().includes(q)
-      );
-      document.getElementById('schedTableBody').innerHTML = rows.map(s => `<tr>
-        <td class="mono">${s.order}</td>
-        <td style="white-space:nowrap;">${s.date} <span style="color:var(--muted);">${s.time || ''}</span></td>
-        <td><span class="badge b-blue">${s.channel}</span></td>
-        <td><span class="badge ${(s.priority || '').includes('ALTA') ? 'b-emerald' : 'b-amber'}">${s.priority || '-'}</span></td>
-        <td><div style="font-weight:600;">${s.title}</div><div style="font-size:11.5px;color:var(--muted);">${s.file || ''}</div></td>
-        <td class="mono c-amber">${s.cta || '-'}</td>
-        <td>${s.drive_url ? `<a class="link" href="${s.drive_url}" target="_blank">Ver Drive</a>` : '-'}</td>
-      </tr>`).join('');
-    }
+    const frows = [
+      { l: 'Auditados', v: reels.length, pct: 100, col: '#60a5fa' },
+      { l: '+10K vistas', v: c10, pct: Math.round((c10 / n) * 100), col: '#818cf8' },
+      { l: '+30K vistas', v: c30, pct: Math.round((c30 / n) * 100), col: '#10b981' },
+      { l: '+100K vistas', v: c100, pct: Math.round((c100 / n) * 100), col: '#f59e0b' },
+      { l: '+500K vistas', v: c500, pct: Math.round((c500 / n) * 100), col: '#f43f5e' },
+    ];
+    document.getElementById('funnel-bars').innerHTML = frows.map(f => `
+      <div class="f-row">
+        <div class="f-lbl">${f.l}</div>
+        <div class="f-track"><div class="f-fill" style="width:${Math.max(4, f.pct)}%;background:${f.col};"></div></div>
+        <div class="f-val">${f.v} <span>${f.pct}%</span></div>
+      </div>
+    `).join('');
 
-    function renderFormats(d) {
-      document.getElementById('worksList').innerHTML = (d.patterns_works || []).map(p => `
-        <div class="diag-item ok"><div class="diag-tag c-emerald">${p.area}</div><div class="diag-txt">${p.rule}</div></div>
-      `).join('');
-      document.getElementById('failsList').innerHTML = (d.patterns_fails || []).map(p => `
-        <div class="diag-item bad"><div class="diag-tag c-red">${p.area}</div><div class="diag-txt">${p.rule}</div></div>
-      `).join('');
-      document.getElementById('playbookGrid').innerHTML = (d.fix_playbook || []).map(f => `
-        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;">
-          <div style="color:var(--red);font-weight:600;font-size:12.5px;">Antes: ${f.bad}</div>
-          <div style="color:var(--muted);font-size:12px;margin:4px 0 8px;">${f.why_bad}</div>
-          <div style="background:var(--emerald-bg);border:1px solid rgba(16,185,129,0.28);border-radius:6px;padding:8px 10px;font-size:12px;color:#e2e8f0;">
-            <strong class="c-emerald">Versión ganadora:</strong> ${f.improved}
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('top15Body').innerHTML = (d.top_15_historical || []).map(x => `<tr>
-        <td class="mono c-emerald" style="font-weight:700;">${fmt(x.views)}</td>
-        <td style="white-space:nowrap;">${x.date}</td>
-        <td>${x.topic}</td>
-        <td style="color:var(--muted);">${x.why}</td>
-      </tr>`).join('');
-      document.getElementById('bot10Body').innerHTML = (d.bottom_10_recent || []).map(x => `<tr>
-        <td class="mono c-red" style="font-weight:700;">${fmt(x.views)}</td>
-        <td style="white-space:nowrap;">${x.date}</td>
-        <td>${x.topic}</td>
-        <td style="color:var(--muted);">${x.why}</td>
-      </tr>`).join('');
-    }
+    const i90 = d.insights_90d || {};
+    const i30 = d.insights_30d || {};
+    const sorted = [...reels].map(r => r.views || 0).sort((a, b) => a - b);
+    const med = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    const top10Avg = Math.round((d.top_15_historical || []).slice(0, 10).reduce((a, b) => a + (b.views || 0), 0) / 10);
+    const invTotal = Object.values(d.inventory || {}).reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0);
 
-    function renderRefsTable(d) {
-      const q = (document.getElementById('searchRefs')?.value || '').toLowerCase();
-      const rows = (d.referentes || []).filter(r =>
-        (r.handle + ' ' + r.name + ' ' + r.niche + ' ' + r.takeaway).toLowerCase().includes(q)
-      );
-      document.getElementById('refsBody').innerHTML = rows.map(r => `<tr>
-        <td class="mono c-blue" style="font-weight:600;">${r.handle}</td>
-        <td style="font-weight:600;">${r.name}</td>
-        <td>${r.niche}</td>
-        <td style="color:var(--muted);">${r.takeaway}</td>
-      </tr>`).join('');
-    }
+    const kvs = [
+      ['Reels medidos', fmt(reels.length)],
+      ['Mediana por Reel', fmt(med)],
+      ['Promedio Top 10', fmt(top10Avg)],
+      ['Seguidos actuales', fmt(d.account?.following)],
+      ['Visitas perfil 90d', fmt(i90.profile_visits)],
+      ['Espectadores 30d', fmt(i30.viewers)],
+      ['Interacciones 30d', fmt(i30.interactions)],
+      ['Traducciones auto.', `${i30.auto_translations_pct || 0}%`],
+      ['Videos listos PC', `${invTotal} MP4`],
+      ['Horario pico CL', '19:30 – 20:45'],
+    ];
+    document.getElementById('kv-stats').innerHTML = kvs.map(([k, v]) => `
+      <div class="kv"><span class="kv-k">${k}</span><span class="kv-v">${v}</span></div>
+    `).join('');
+  }
 
-    function renderBaseDatos(d) {
-      renderRefsTable(d);
-      document.getElementById('hooksBody').innerHTML = (d.triple_hooks_bank || []).map(h => `<tr>
-        <td><span class="badge b-blue">${h.pillar}</span></td>
-        <td><div><strong>Contexto:</strong> ${h.context}</div><div style="color:var(--muted);"><strong>Lean In:</strong> ${h.lean_in} · <strong>Giro:</strong> ${h.snapback}</div></td>
-        <td class="mono c-emerald">${h.cta}</td>
-      </tr>`).join('');
-      document.getElementById('ytBody').innerHTML = (d.youtube_top || []).map(y => `<tr>
-        <td class="mono c-amber" style="font-weight:700;">${fmt(y.views)}</td>
-        <td class="mono">${y.dur}</td>
-        <td style="font-weight:600;">${y.title}</td>
-        <td style="color:var(--muted);">${y.note}</td>
-      </tr>`).join('');
+  function renderHeat(d) {
+    const days = [...(d.daily_history || [])].reverse();
+    if (!days.length) return;
+    if (selDay >= days.length) selDay = days.length - 1;
 
-      const inv = d.inventory || {};
-      const all = Object.values(inv).flat();
-      document.getElementById('invSummary').textContent = `${all.length} archivos MP4 listos en ${Object.keys(inv).length} carpetas`;
-      document.getElementById('invGrid').innerHTML = all.slice(0, 36).map(v => `
-        <div class="video-card">
-          ${!IS_CLOUD && v.url ? `<video controls preload="metadata" src="${v.url}"></video>` : ''}
-          <div style="font-size:12px;font-weight:600;word-break:break-word;">${v.name}</div>
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);" class="mono">
-            <span>${v.folder || ''}</span><span>${v.sizeMB || 0} MB</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderVentas(d) {
-      const f = d.funnel || {};
-      document.getElementById('offerPrice').textContent = f.price_clp || '$497.000 CLP';
-      document.getElementById('offerBox').innerHTML = `
-        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">${f.offer_name || 'Mentoría CarlosMindCash'}</div>
-        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;"><strong>Público objetivo:</strong> ${f.target_audience || 'Dueños de negocio y pymes'}</div>
-        <ul style="padding-left:16px;color:#cbd5e1;font-size:12.5px;margin-bottom:12px;">
-          ${(f.includes || []).map(x => `<li style="margin-bottom:4px;">${x}</li>`).join('')}
-        </ul>
-        <div style="display:flex;flex-direction:column;gap:7px;">
-          ${(f.stages || []).map(s => `
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;">
-              <div><div style="font-weight:600;font-size:12.5px;">${s.stage}</div><div style="font-size:11px;color:var(--muted);">${s.note}</div></div>
-              <span class="badge b-blue">${s.value}</span>
-            </div>
-          `).join('')}
+    document.getElementById('heat-grid').innerHTML = days.map((dy, i) => {
+      const v48 = Number(dy.yt_48h || 0);
+      const acts = (dy.actions || []).length;
+      const bg = v48 >= 2000 || acts >= 3 ? 'rgba(16, 185, 129, 0.22)' : v48 >= 1000 ? 'rgba(16, 185, 129, 0.13)' : 'rgba(16, 185, 129, 0.07)';
+      return `
+        <div class="h-cell ${i === selDay ? 'active' : ''}" data-i="${i}" style="background:${bg};">
+          <div class="h-day">${dy.day}</div>
+          <div class="h-val">+${acts} hitos</div>
+          <div class="h-sub">${fmt(dy.yt_subs)} subs · ${fmt(v48)} v</div>
         </div>
       `;
-      document.getElementById('scriptsBody').innerHTML = (d.scripts_bank || []).map(s => `<tr>
-        <td class="mono">${s.id}</td>
-        <td style="font-weight:600;">${s.title}</td>
-        <td><span class="badge b-blue">${s.format}</span></td>
-        <td style="color:#cbd5e1;">${s.hook}</td>
-        <td class="mono c-emerald">${s.cta}</td>
-        <td><span class="badge b-amber">${s.status}</span></td>
-      </tr>`).join('');
-    }
+    }).join('');
 
-    function renderAll(d) {
-      STATE = d;
-      document.getElementById('pageMeta').textContent = `Actualizado: ${d.updated_at || '--'} · Cuenta: ${d.account?.handle || '@carlosmindcash'} · Datos 100% reales`;
-      document.getElementById('mUpdated').textContent = `Actualizado: ${d.updated_at || '--'}`;
-      document.getElementById('cntHist').textContent = (d.daily_history || []).length;
-      document.getElementById('cntReels').textContent = (d.all_reels_exact || []).length;
-      document.getElementById('cntRefs').textContent = (d.referentes || []).length;
-
-      renderKPIs(d);
-      renderDiagnostic(d);
-      renderMainChart(d);
-      renderFunnelAndStrategy(d);
-      renderHeatmap(d);
-      renderWinBarsAndDist(d);
-      renderTrialAndHistory(d);
-      renderReelsTable(d);
-      renderScheduleTable(d);
-      renderFormats(d);
-      renderBaseDatos(d);
-      renderVentas(d);
-    }
-
-    async function loadData() {
-      const url = IS_CLOUD ? `./data/analytics.json?t=${Date.now()}` : `/api/data?t=${Date.now()}`;
-      const res = await fetch(url, { cache: 'no-store' });
-      const d = await res.json();
-      renderAll(d);
-      countdown = 300;
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') loadData();
+    document.querySelectorAll('.h-cell').forEach(el => {
+      el.addEventListener('click', () => { selDay = Number(el.dataset.i); renderHeat(d); });
     });
 
-    setInterval(() => {
-      countdown--;
-      if (countdown <= 0) { loadData(); countdown = 300; }
-      const m = String(Math.floor(countdown / 60)).padStart(2, '0');
-      const s = String(countdown % 60).padStart(2, '0');
-      const el = document.getElementById('syncTimer');
-      if (el) el.textContent = `${m}:${s}`;
-    }, 1000);
+    const cur = days[selDay];
+    document.getElementById('heat-detail').innerHTML = `
+      <div><strong>${cur.day}</strong> — ${cur.summary || ''}</div>
+      <ul>${(cur.actions || []).map(a => `<li>${a}</li>`).join('')}</ul>
+    `;
+  }
 
-    loadData();
-  </script>
+  function renderWinAndDist(d) {
+    const reels = d.all_reels_exact || [];
+    const buckets = {
+      'Bancos / Deuda Buena': { sum: 0, n: 0, col: '#10b981' },
+      'Autos / Activos': { sum: 0, n: 0, col: '#60a5fa' },
+      'Orden Pyme / Caja': { sum: 0, n: 0, col: '#818cf8' },
+      'Casos / Terreno': { sum: 0, n: 0, col: '#f59e0b' },
+      'Motivación Genérica': { sum: 0, n: 0, col: '#f43f5e' },
+    };
+    reels.forEach(r => {
+      const t = (r.topic || '').toLowerCase();
+      const v = Number(r.views || 0);
+      let k = 'Motivación Genérica';
+      if (/banco|deuda|crédito|credito|santander|sistema|apalancamiento/.test(t)) k = 'Bancos / Deuda Buena';
+      else if (/lambo|ferrari|porsche|auto|hectárea|cabaña|casa/.test(t)) k = 'Autos / Activos';
+      else if (/orden|caja|negocio|empresa|pyme|excedente|ganancia|sueldo/.test(t)) k = 'Orden Pyme / Caja';
+      else if (/niño|terreno|alumno|mujer|pobres/.test(t)) k = 'Casos / Terreno';
+      buckets[k].sum += v;
+      buckets[k].n++;
+    });
+
+    const rows = Object.entries(buckets).map(([k, b]) => ({
+      l: k, avg: b.n ? Math.round(b.sum / b.n) : 0, col: b.col
+    })).sort((a, b) => b.avg - a.avg);
+    const maxA = Math.max(1, ...rows.map(r => r.avg));
+
+    document.getElementById('win-bars').innerHTML = rows.map(r => `
+      <div class="f-row">
+        <div class="f-lbl">${r.l}</div>
+        <div class="f-track"><div class="f-fill" style="width:${Math.max(5, Math.round((r.avg / maxA) * 100))}%;background:${r.col};"></div></div>
+        <div class="f-val">${fmt(r.avg)}</div>
+      </div>
+    `).join('');
+
+    const rng = [
+      { l: '<10K', n: 0, c: '#f43f5e' },
+      { l: '10K-30K', n: 0, c: '#f59e0b' },
+      { l: '30K-100K', n: 0, c: '#60a5fa' },
+      { l: '100K-500K', n: 0, c: '#10b981' },
+      { l: '500K+', n: 0, c: '#10b981' },
+    ];
+    reels.forEach(r => {
+      const v = Number(r.views || 0);
+      if (v < 10000) rng[0].n++;
+      else if (v < 30000) rng[1].n++;
+      else if (v < 100000) rng[2].n++;
+      else if (v < 500000) rng[3].n++;
+      else rng[4].n++;
+    });
+
+    const ctx = document.getElementById('distChart').getContext('2d');
+    if (distChart) distChart.destroy();
+    distChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: rng.map(x => x.l),
+        datasets: [{ data: rng.map(x => x.n), backgroundColor: rng.map(x => x.c), borderRadius: 6 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#8b95a5', font: { size: 11 } }, grid: { display: false } },
+          y: { ticks: { color: '#8b95a5', stepSize: 2, font: { family: 'JetBrains Mono', size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+        }
+      }
+    });
+  }
+
+  function renderReels(d) {
+    const q = (document.getElementById('search-reels').value || '').toLowerCase();
+    const list = [...(d.all_reels_exact || [])]
+      .filter(r => (r.topic + ' ' + r.code + ' ' + r.type).toLowerCase().includes(q))
+      .sort((a, b) => (b.views || 0) - (a.views || 0));
+
+    document.getElementById('reels-body').innerHTML = list.map((r, i) => {
+      const v = Number(r.views || 0);
+      const pill = v >= 100000 ? '<span class="pill p-g">VIRAL</span>' : v >= 30000 ? '<span class="pill p-b">TOP 30K</span>' : v >= 10000 ? '<span class="pill p-a">MEDIO</span>' : '<span class="pill p-r">BAJO</span>';
+      return `<tr>
+        <td class="mono" style="color:var(--dim);">${i + 1}</td>
+        <td style="font-weight:500;">${r.topic}</td>
+        <td><span class="pill p-b">${r.type || 'Reel'}</span></td>
+        <td class="mono" style="font-weight:700;">${fmt(v)}</td>
+        <td>${pill}</td>
+        <td>${r.url ? `<a class="link" href="${r.url}" target="_blank">Ver ↗</a>` : '-'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderRefs(d) {
+    const q = (document.getElementById('search-refs').value || '').toLowerCase();
+    const list = (d.referentes || []).filter(r => (r.handle + ' ' + r.name + ' ' + r.niche + ' ' + r.takeaway).toLowerCase().includes(q));
+    document.getElementById('refs-body').innerHTML = list.map(r => `<tr>
+      <td class="mono c-blue" style="font-weight:600;">${r.handle}</td>
+      <td style="font-weight:600;">${r.name}</td>
+      <td>${r.niche}</td>
+      <td style="color:var(--muted);">${r.takeaway}</td>
+    </tr>`).join('');
+  }
+
+  function renderAll(d) {
+    DATA = d;
+    const modeLbl = IS_CLOUD ? 'NUBE 24/7' : 'LOCAL 24/7';
+    document.getElementById('page-sub').textContent = `${modeLbl} · Actualizado: ${d.updated_at || '--'} · Seguidores: ${fmt(d.account?.followers)}`;
+    document.getElementById('side-sync').textContent = `Act: ${d.updated_at || '--'}`;
+
+    renderKPIs(d);
+    renderHero(d);
+    renderMainChart(d);
+    renderFunnelAndKV(d);
+    renderHeat(d);
+    renderWinAndDist(d);
+    renderReels(d);
+    renderRefs(d);
+
+    document.getElementById('hist-body').innerHTML = (d.daily_history || []).map(x => `<tr>
+      <td style="font-weight:600;white-space:nowrap;">${x.day}</td>
+      <td class="mono">${fmt(x.yt_subs)}</td>
+      <td class="mono c-green">${fmt(x.yt_48h)}</td>
+      <td><span class="pill p-g">+${(x.actions || []).length}</span></td>
+      <td style="color:#cbd5e1;">${x.summary}</td>
+    </tr>`).join('');
+
+    document.getElementById('trial-body').innerHTML = (d.trial_log || []).map(t => {
+      const st = (t.status || '').toUpperCase();
+      const pc = st.includes('GANADOR') ? 'p-g' : st.includes('DESCARTAR') ? 'p-r' : 'p-a';
+      return `<tr>
+        <td class="mono">${t.date || '-'}</td>
+        <td style="font-weight:600;">${t.title}</td>
+        <td class="mono" style="font-weight:700;">${fmt(t.views)}</td>
+        <td class="mono">${t.skip_pct ? t.skip_pct + '%' : '-'}</td>
+        <td class="mono">${t.avg_sec ? t.avg_sec + ' s' : '-'}</td>
+        <td><span class="pill ${pc}">${st || 'PRUEBA'}</span></td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('sched-body').innerHTML = (d.upload_schedule || []).map(s => `<tr>
+      <td class="mono">${s.order}</td>
+      <td style="white-space:nowrap;">${s.date} <span style="color:var(--dim);">${s.time || ''}</span></td>
+      <td><span class="pill p-b">${s.channel}</span></td>
+      <td><strong>${s.title}</strong><div style="font-size:11px;color:var(--dim);">${s.file || ''}</div></td>
+      <td class="mono c-amber">${s.cta || '-'}</td>
+      <td>${s.drive_url ? `<a class="link" href="${s.drive_url}" target="_blank">Drive ↗</a>` : '-'}</td>
+    </tr>`).join('');
+
+    document.getElementById('works-list').innerHTML = (d.patterns_works || []).map(p => `
+      <div style="background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;">${p.area}</div>
+        <div style="font-size:12.5px;color:#dbe2ea;margin-top:3px;">${p.rule}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('fails-list').innerHTML = (d.patterns_fails || []).map(p => `
+      <div style="background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;padding:10px 12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;">${p.area}</div>
+        <div style="font-size:12.5px;color:#dbe2ea;margin-top:3px;">${p.rule}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('fix-grid').innerHTML = (d.fix_playbook || []).map(f => `
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;">
+        <div style="color:var(--red);font-weight:600;font-size:12.5px;">Antes: ${f.bad}</div>
+        <div style="color:var(--muted);font-size:12px;margin:4px 0 8px;">${f.why_bad}</div>
+        <div style="background:var(--green-soft);border-radius:7px;padding:8px 10px;font-size:12px;color:#ecfdf5;">
+          <strong class="c-green">Versión ganadora:</strong> ${f.improved}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('top15-body').innerHTML = (d.top_15_historical || []).map(x => `<tr>
+      <td class="mono c-green" style="font-weight:700;">${fmt(x.views)}</td>
+      <td>${x.topic}</td>
+      <td style="color:var(--muted);">${x.why}</td>
+    </tr>`).join('');
+
+    document.getElementById('bot10-body').innerHTML = (d.bottom_10_recent || []).map(x => `<tr>
+      <td class="mono c-red" style="font-weight:700;">${fmt(x.views)}</td>
+      <td>${x.topic}</td>
+      <td style="color:var(--muted);">${x.why}</td>
+    </tr>`).join('');
+
+    document.getElementById('hooks-body').innerHTML = (d.triple_hooks_bank || []).map(h => `<tr>
+      <td><span class="pill p-b">${h.pillar}</span></td>
+      <td><div>${h.context}</div><div style="font-size:11.5px;color:var(--muted);">${h.lean_in} · ${h.snapback}</div></td>
+      <td class="mono c-green">${h.cta}</td>
+    </tr>`).join('');
+
+    document.getElementById('yt-body').innerHTML = (d.youtube_top || []).map(y => `<tr>
+      <td class="mono c-amber" style="font-weight:700;">${fmt(y.views)}</td>
+      <td class="mono">${y.dur}</td>
+      <td><strong>${y.title}</strong><div style="font-size:11px;color:var(--dim);">${y.note}</div></td>
+    </tr>`).join('');
+
+    const allInv = Object.values(d.inventory || {}).flat();
+    document.getElementById('inv-note').textContent = `${allInv.length} videos MP4 listos`;
+    document.getElementById('inv-grid').innerHTML = allInv.slice(0, 36).map(v => `
+      <div class="video-card">
+        ${!IS_CLOUD && v.url ? `<video controls preload="metadata" src="${v.url}"></video>` : ''}
+        <div style="font-size:12px;font-weight:600;word-break:break-word;">${v.name}</div>
+        <div class="mono" style="font-size:10.5px;color:var(--dim);">${v.folder || ''} · ${v.sizeMB || 0} MB</div>
+      </div>
+    `).join('');
+
+    const f = d.funnel || {};
+    document.getElementById('offer-price').textContent = f.price_clp || '$497.000 CLP';
+    document.getElementById('offer-detail').innerHTML = `
+      <div style="font-weight:600;margin-bottom:6px;">${f.offer_name || 'Mentoría CarlosMindCash'}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${f.target_audience || ''}</div>
+      <div class="kv-grid" style="grid-template-columns:1fr;">
+        ${(f.stages || []).map(s => `<div class="kv"><span class="kv-k">${s.stage}</span><span class="kv-v c-blue">${s.value}</span></div>`).join('')}
+      </div>
+    `;
+
+    document.getElementById('scripts-body').innerHTML = (d.scripts_bank || []).map(s => `<tr>
+      <td class="mono">${s.id}</td>
+      <td style="font-weight:600;">${s.title}</td>
+      <td><span class="pill p-b">${s.format}</span></td>
+      <td style="color:#cbd5e1;">${s.hook}</td>
+      <td class="mono c-green">${s.cta}</td>
+      <td><span class="pill p-a">${s.status}</span></td>
+    </tr>`).join('');
+  }
+
+  async function load() {
+    const url = IS_CLOUD ? `./data/analytics.json?t=${Date.now()}` : `/api/data?t=${Date.now()}`;
+    const r = await fetch(url, { cache: 'no-store' });
+    renderAll(await r.json());
+  }
+
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+  setInterval(load, 300000);
+  load();
+</script>
 </body>
 </html>
